@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Surf is broken or behaves unexpectedly.
+description: Something in Evori is broken or behaves unexpectedly.
 title: "bug: "
 labels: [bug, triage]
 body:
@@ -47,9 +47,9 @@ body:
       label: OS version
       placeholder: e.g. Windows 11 24H2, macOS 15.2
   - type: input
-    id: surf-version
+    id: evori-version
     attributes:
-      label: Surf version
+      label: Evori version
       description: From Settings › About, or the VERSION file if built from source.
       placeholder: e.g. 1.0.23
     validations:
@@ -57,7 +57,7 @@ body:
   - type: dropdown
     id: install
     attributes:
-      label: How did you install Surf?
+      label: How did you install Evori?
       options:
         - Installer (.exe)
         - Portable (.exe)
