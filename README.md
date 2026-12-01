@@ -1,56 +1,85 @@
-# Surf — Windows Browser
+# Surf
 
-Surf is a fast, minimal, Chromium-based desktop browser for **Windows 10 and Windows 11**, built with **Electron**, **React**, and **TypeScript**.
+Surf is a fast, minimal, Chromium-based desktop browser. It ships today on **Windows 10 and 11**, with **macOS** support in progress. The current app is built with **Electron**, **React**, and **TypeScript**; performance-critical parts will move to a **Rust** core over time.
 
 ## Highlights
 
-- **Minimal Chrome & Adaptive Themes**: Frameless Windows caption controls, vertical sidebar or compact horizontal tab bar, translucent glass panels, and Light / Dark / System appearances plus custom Workspace themes.
-- **Workspaces (Spaces) & Isolated Profiles**: Group tabs inside Spaces with dedicated isolated Chromium storage partitions (`session.fromPartition`) or ephemeral Private tabs.
-- **Split View & Peek**: Dock two pages side-by-side (`Ctrl+\`) and preview links in a modal Peek overlay (`Shift+Click` or `Ctrl+Click` when configured).
-- **Command Palette & Omnibox (`Ctrl+L` / `Ctrl+K`)**: Unified URL bar, clean tracking parameter removal (`CleanLink`), live search engine suggestions, command actions (`>`), history/bookmark search, and open-tab switching.
-- **Built-in Reading & Privacy Tools**:
-  - **Shield**: Network-level ad & tracker blocker with cosmetic filtering and per-site toggles.
-  - **Curtain**: Interactive element picker to hide annoying page overlays.
-  - **Reader Mode (`Ctrl+Alt+R`)**: Clean typographic article view.
+- **Minimal chrome & adaptive themes**: Frameless window controls, vertical sidebar or compact horizontal tab bar, translucent glass panels, Light / Dark / System appearances and custom Workspace themes.
+- **Spaces & isolated profiles**: Group tabs into Spaces backed by isolated Chromium storage partitions, or open ephemeral Private tabs.
+- **Split View & Peek**: Dock two pages side by side and preview links in a Peek overlay.
+- **Command palette & omnibox**: Unified URL bar, tracking-parameter removal (CleanLink), search suggestions, `>` commands, history/bookmark search and open-tab switching.
+- **Reading & privacy tools**:
+  - **Shield**: Network-level ad and tracker blocker with cosmetic filtering and per-site toggles.
+  - **Curtain**: Element picker to hide page overlays.
+  - **Reader Mode**: Clean typographic article view.
   - **Dusk**: Per-site dark page rendering.
-- **DPAPI Password Vault & Browser Importer**: Encrypts saved credentials locally using Windows DPAPI (`safeStorage`) and imports history, bookmarks, and passwords from Chrome, Edge, Brave, Vivaldi, Opera, and Firefox.
-- **Extensions, Downloads, Small Windows & Video PiP**: Load unpacked or `.crx` Chrome extensions, manage downloads, pop out compact Small Windows, and watch Floating Picture-in-Picture video.
+- **Password vault & importer**: Credentials encrypted locally via the OS keystore (`safeStorage`); import history, bookmarks and passwords from Chrome, Edge, Brave, Vivaldi, Opera and Firefox.
+- **Extensions, downloads, Small Windows & video PiP**: Load unpacked or `.crx` Chrome extensions, manage downloads, pop out compact windows and float videos.
 
-## Quick Start (Windows 10 / 11)
+## Repository Layout
 
-All browser source, build scripts, tests, and packaging live in [`windows/`](./windows). See [`WINDOWS.md`](./WINDOWS.md) for the full architecture and build reference.
+```
+surf/
+├── apps/
+│   └── desktop/            Electron app (Windows today, macOS next)
+│       ├── build/          Build, dev runner, icon and installer scripts
+│       ├── src/
+│       │   ├── main/       Main process: tabs, sessions, Shield, vault, importer, IPC
+│       │   ├── preload/    Context-isolated bridges for UI and web content
+│       │   ├── renderer/   React browser UI and internal surf:// pages
+│       │   └── shared/     Types, URL parsing, design tokens, filter rules
+│       └── tests/          Vitest unit tests and Electron E2E smoke test
+├── docs/
+│   └── windows.md          Windows architecture, build and shortcut reference
+├── CONTRIBUTING.md
+├── PRIVACY.md
+├── SECURITY.md
+└── THIRD_PARTY_NOTICES.md
+```
 
-```powershell
-cd windows
+## Quick Start
+
+Requires Node.js 20+ and npm.
+
+```sh
+cd apps/desktop
 npm install
-
-# Start development mode (esbuild watch + TypeScript + Electron)
 npm run dev
 ```
 
-## Build & Package Windows Installer
+## Build & Test
 
-```powershell
-cd windows
-
-# Typecheck, run tests, and compile production bundle
-npm run typecheck
+```sh
+cd apps/desktop
 npm test
 npm run build
-
-# Package unpacked Windows executable & NSIS installer (Surf-Setup-1.0.0-x64.exe)
-npm run pack:win
+node tests/e2e-smoke.mjs
 ```
 
-Output artifacts are created under `windows/release/`:
-- `windows/release/win-unpacked/Surf.exe`
-- `windows/release/Surf-Setup-1.0.0-x64.exe`
+### Windows package
 
-## User Data Directory
+```sh
+npm run package:win
+```
 
-Surf stores persistent profiles, settings, history, bookmarks, downloads, extensions, and encrypted vault data in:
-- `%APPDATA%\Surf\`
+Artifacts land in `apps/desktop/release/` (`win-unpacked/Surf.exe`, NSIS installer, portable `.exe`). See [`docs/windows.md`](./docs/windows.md) for details.
+
+### macOS
+
+Not packaged yet. Windows-only code is gated on `process.platform` and the dev runner resolves the Electron binary per platform, so `npm run dev` is the starting point on macOS. Native packaging (`.app` / `.dmg`, signing, notarization, macOS menu bar and shortcuts) is the next milestone.
+
+## Roadmap
+
+1. **macOS**: native window chrome, `Cmd` shortcuts, Keychain-backed vault, Safari importer, signed `.dmg`.
+2. **Rust core**: move engine-independent logic (Shield filter matching, URL/omnibox parsing, history and storage, importer) into Rust crates under `crates/`, exposed to the app through native bindings. The Electron shell in `apps/desktop` stays as the UI host during the migration.
+
+## User Data
+
+| Platform | Location |
+|---|---|
+| Windows | `%APPDATA%\Surf\` |
+| macOS | `~/Library/Application Support/Surf/` |
 
 ## License
 
-MIT License — see [`LICENSE`](./LICENSE) and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+MIT — see [`LICENSE`](./LICENSE) and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).

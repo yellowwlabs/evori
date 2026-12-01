@@ -1,10 +1,10 @@
 # Dependencies & build outputs
 node_modules/
-windows/node_modules/
-windows/dist/
-windows/dist-electron/
-windows/release/
-windows/*.tsbuildinfo
+apps/desktop/node_modules/
+apps/desktop/dist/
+apps/desktop/dist-electron/
+apps/desktop/release/
+apps/desktop/*.tsbuildinfo
 
 # Logs & local environment
 *.log

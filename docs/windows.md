@@ -6,7 +6,7 @@
 
 ## Architecture Overview
 
-| Component | Windows Implementation (`windows/`) |
+| Component | Windows Implementation (`apps/desktop/`) |
 |---|---|
 | Window & Chrome UI | React + CSS custom properties (`Palette`, `Greys`, `Metrics`, frameless Windows caption controls) |
 | Web Engine & Isolation | Chromium `WebContentsView` with per-Profile / per-Space `session.fromPartition` |
@@ -37,7 +37,7 @@
 
 ### Install Dependencies
 ```powershell
-cd windows
+cd apps/desktop
 npm install
 node node_modules/esbuild/install.js
 node node_modules/electron/install.js
@@ -45,32 +45,32 @@ node node_modules/electron/install.js
 
 ### Run in Development
 ```powershell
-cd windows
+cd apps/desktop
 npm run dev
 ```
 
 ### Production Build & Run
 ```powershell
-cd windows
+cd apps/desktop
 npm run build
 npm start
 ```
 
 ### Run Automated Tests
 ```powershell
-cd windows
+cd apps/desktop
 npm test
 node tests/e2e-smoke.mjs
 ```
 
 ### Package Windows Installer & Portable Executable
 ```powershell
-cd windows
+cd apps/desktop
 npm run build:icon
 npm run package:win
 ```
 
-Outputs are generated in `windows/release/`:
+Outputs are generated in `apps/desktop/release/`:
 - `Surf-Setup-1.0.0-x64.exe` (NSIS Windows Installer with Start Menu & Desktop shortcuts and `http`/`https`/`surf` protocol registration)
 - `Surf-1.0.0-x64.exe` (Portable standalone executable)
 - `win-unpacked/Surf.exe` (Unpacked executable directory)

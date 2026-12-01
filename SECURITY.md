@@ -5,14 +5,14 @@
 Surf separates trusted browser UI from untrusted web content on Windows 10 and Windows 11:
 
 - **Process Isolation**: Web pages load inside sandboxed Chromium `WebContentsView` instances with `nodeIntegration: false`, `contextIsolation: true`, and `sandbox: true`.
-- **IPC Validation**: Only strict allowlisted channels are exposed via `contextBridge` in [`windows/src/preload/`](./windows/src/preload), with URL scheme and origin validation in the main process (`ipcHandlers.ts` and `browserManager.ts`).
+- **IPC Validation**: Only strict allowlisted channels are exposed via `contextBridge` in [`apps/desktop/src/preload/`](./apps/desktop/src/preload), with URL scheme and origin validation in the main process (`ipcHandlers.ts` and `browserManager.ts`).
 - **Profile & Session Isolation**: Workspaces use dedicated Chromium sessions (`session.fromPartition`), and Private mode uses non-persistent in-memory partitions.
-- **Local Credential Vault**: Passwords and sensitive autofill records are encrypted at rest using Windows DPAPI via Electron's `safeStorage` API (`windows/src/main/vault.ts`). No remote sync servers receive plaintext credentials.
+- **Local Credential Vault**: Passwords and sensitive autofill records are encrypted at rest using Windows DPAPI via Electron's `safeStorage` API (`apps/desktop/src/main/vault.ts`). No remote sync servers receive plaintext credentials.
 - **Persistent Data**: User data is stored locally under `%APPDATA%\Surf\`.
 
 ## Supported Versions
 
-Only the current Windows release of **Surf** built from `windows/` receives security fixes.
+Only the current Windows release of **Surf** built from `apps/desktop/` receives security fixes.
 
 ## Reporting a Vulnerability
 

@@ -1,10 +1,11 @@
 import { spawn } from 'child_process';
+import electronPath from 'electron';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const electronExe = path.join(rootDir, 'node_modules', 'electron', 'dist', 'electron.exe');
+const electronExe = electronPath;
 
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
