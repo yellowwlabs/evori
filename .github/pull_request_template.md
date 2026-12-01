@@ -18,6 +18,7 @@ Closes #
 
 - [ ] macOS
 - [ ] iOS
+- [ ] Android
 - [ ] Windows
 - [ ] Linux
 
