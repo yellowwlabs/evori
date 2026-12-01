@@ -5,6 +5,10 @@ target/
 DerivedData/
 xcuserdata/
 mobile/ios/Evori.xcodeproj/
+mobile/android/build/
+.gradle/
+local.properties
+.idea/
 
 # Logs & local environment
 *.log
