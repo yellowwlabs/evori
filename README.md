@@ -82,4 +82,4 @@ Not packaged yet. Windows-only code is gated on `process.platform` and the dev r
 
 ## License
 
-MIT — see [`LICENSE`](./LICENSE) and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+MIT © 2026 YellowLabs. Contributions welcome — see [`CONTRIBUTING.md`](./CONTRIBUTING.md). Full terms in [`LICENSE`](./LICENSE) and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).

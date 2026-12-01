@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Surf — A small, fast, quiet web browser for Windows, adapted from Search.",
   "main": "dist-electron/main/index.js",
-  "author": "Surf Contributors",
+  "author": "YellowLabs",
   "license": "MIT",
   "scripts": {
     "dev": "node build/dev.mjs",
@@ -36,7 +36,7 @@
   "build": {
     "appId": "com.surfbrowser.app",
     "productName": "Surf",
-    "copyright": "Copyright © 2026 Surf",
+    "copyright": "Copyright © 2026 YellowLabs",
     "directories": {
       "output": "release",
       "buildResources": "build"
