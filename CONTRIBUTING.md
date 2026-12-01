@@ -1,38 +1,35 @@
 # Contributing to Evori
 
-Thanks for taking an interest in contributing to **Evori**, a Windows 10/11 desktop browser built on Electron, Chromium (`WebContentsView`), React, and TypeScript.
+Thanks for taking an interest in contributing to **Evori**, a lightweight browser with native apps for macOS, iOS, Windows and Linux.
 
 ## Prerequisites
 
-- Windows 10 or Windows 11 (x64)
-- Node.js 20+ and npm
+- macOS and iOS: Xcode 26+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+- Windows and Linux: Rust stable; Linux also needs WebKitGTK development packages
+
+Run `make setup` to install the remaining tooling and dependencies.
 
 ## Repository Layout
 
-- [`apps/desktop/src/main/`](./apps/desktop/src/main): Electron main process, `WebContentsView` lifecycle (`browserManager.ts`), persistence (`store.ts`, `vault.ts`), Shield blocker, importer, extensions loader, and IPC handlers.
-- [`apps/desktop/src/preload/`](./apps/desktop/src/preload): Context-isolated preload bridges (`chromePreload.ts`, `webPreload.ts`).
-- [`apps/desktop/src/renderer/`](./apps/desktop/src/renderer): React + TypeScript browser UI, internal pages (`evori://settings`, `evori://history`, `evori://bookmarks`, `evori://downloads`, `evori://passwords`), and CSS design tokens.
-- [`apps/desktop/src/shared/`](./apps/desktop/src/shared): Shared TypeScript types, URL/omnibox parsing, design metrics, Shield filter rules, and settings search index.
-- [`apps/desktop/build/`](./apps/desktop/build): Build, icon generation, dev runner, and NSIS installer scripts.
-- [`apps/desktop/tests/`](./apps/desktop/tests): Unit tests (Vitest) and headless Electron E2E smoke tests.
+- [`apps/macos/`](./apps/macos): macOS app in Swift (AppKit + WKWebView).
+- [`apps/windows/`](./apps/windows): Windows and Linux app in Rust (tao + wry).
+- [`mobile/ios/`](./mobile/ios): iOS app in SwiftUI, generated into an Xcode project from `project.yml`.
+- [`packages/EvoriKit/`](./packages/EvoriKit): Shared Swift code used by the macOS and iOS apps.
 
 ## Development Workflow
 
-```powershell
-cd apps/desktop
-npm install
-npm run dev
+```sh
+make            # list targets
+make macos      # run the macOS app
+make ios        # run the iOS app in Simulator
+make windows    # run the Windows/Linux app
 ```
 
 ## Verification Checklist Before Opening a PR
 
-Run all checks inside `apps/desktop/`:
-
-```powershell
-npm run typecheck
-npm run build
-npm test
-node tests/e2e-smoke.mjs
+```sh
+make test
+make build
 ```
 
-Ensure all features remain tested cleanly on Windows 10/11 with `contextIsolation: true` and `nodeIntegration: false` preserved on every renderer and web content view.
+Shared logic for Apple platforms belongs in `EvoriKit` with tests, not duplicated across the macOS and iOS apps.

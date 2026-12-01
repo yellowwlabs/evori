@@ -1,6 +1,0 @@
-allowBuilds:
-  electron: true
-  esbuild: true
-
-overrides:
-  yauzl: ^3.2.0

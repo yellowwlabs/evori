@@ -6,15 +6,13 @@ IOS_XCODEBUILD := xcodebuild -project $(IOS_PROJECT) -scheme Evori -derivedDataP
 
 .DEFAULT_GOAL := help
 .PHONY: help setup macos macos-build macos-test windows windows-build windows-test \
-	ios ios-project ios-build ios-test ios-xcode desktop desktop-build desktop-test \
-	kit-test build test clean
+	ios ios-project ios-build ios-test ios-xcode kit-test build test clean
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
 
 setup: ## Install tooling and dependencies
 	@command -v xcodegen >/dev/null || brew install xcodegen
-	pnpm --dir apps/desktop install
 	cargo fetch
 
 macos: ## Run the macOS app
@@ -51,21 +49,12 @@ ios-test: kit-test ios-build ## Test the iOS app
 ios-xcode: ios-project ## Open the iOS project in Xcode
 	open $(IOS_PROJECT)
 
-desktop: ## Run the Electron app
-	pnpm --dir apps/desktop dev
-
-desktop-build: ## Build the Electron app
-	pnpm --dir apps/desktop build
-
-desktop-test: ## Test the Electron app
-	pnpm --dir apps/desktop test
-
 kit-test: ## Test the shared EvoriKit package
 	swift test --package-path packages/EvoriKit
 
-build: macos-build windows-build ios-build desktop-build ## Build every app
+build: macos-build windows-build ios-build ## Build every app
 
-test: kit-test windows-test ios-build desktop-test ## Test every app
+test: kit-test windows-test ios-build ## Test every app
 
 clean: ## Remove build output
 	rm -rf apps/macos/.build packages/EvoriKit/.build $(IOS_BUILD) $(IOS_PROJECT) target

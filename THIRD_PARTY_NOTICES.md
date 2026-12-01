@@ -1,6 +1,6 @@
 # Third-party notices
 
-Evori is MIT licensed (see [LICENSE](LICENSE)) and builds on open-source software and algorithms including Electron, Chromium, React, `sql.js`, `esbuild`, and the projects referenced below under their own licenses.
+Evori is MIT licensed (see [LICENSE](LICENSE)) and builds on open-source software and algorithms including WebKit, Microsoft Edge WebView2, `tao`, `wry`, and the projects referenced below under their own licenses.
 
 ### Lighthouse
 

@@ -1,29 +1,21 @@
-# Dependencies & build outputs
-node_modules/
-apps/desktop/dist/
-apps/desktop/dist-electron/
-apps/desktop/release/
-apps/desktop/*.tsbuildinfo
-apps/desktop/build/icon.svg
-
-# Logs & local environment
-*.log
-npm-debug.log*
-.env
-.env.local
-
-# Windows shell & IDE caches
-Thumbs.db
-desktop.ini
-.vscode/
-.vs/
-scratch/
-.omc/
-
-# Native builds
+# Build output
 target/
 .build/
 .swiftpm/
 DerivedData/
 xcuserdata/
 mobile/ios/Evori.xcodeproj/
+
+# Logs & local environment
+*.log
+.env
+.env.local
+
+# OS & IDE caches
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.vs/
+scratch/
+.omc/
