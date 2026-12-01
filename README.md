@@ -21,21 +21,32 @@ Evori is a fast, minimal, Chromium-based desktop browser. It ships today on **Wi
 ```
 evori/
 ├── apps/
-│   └── desktop/            Electron app (Windows today, macOS next)
-│       ├── build/          Build, dev runner, icon and installer scripts
-│       ├── src/
-│       │   ├── main/       Main process: tabs, sessions, Shield, vault, importer, IPC
-│       │   ├── preload/    Context-isolated bridges for UI and web content
-│       │   ├── renderer/   React browser UI and internal evori:// pages
-│       │   └── shared/     Types, URL parsing, design tokens, filter rules
-│       └── tests/          Vitest unit tests and Electron E2E smoke test
+│   ├── macos/              Native macOS app (Swift, AppKit + WebKit)
+│   ├── windows/            Native Windows app (Rust, tao + wry/WebView2); also builds on Linux
+│   └── desktop/            Current Electron app (Windows today)
+├── mobile/
+│   └── ios/                Native iOS app (Swift, SwiftUI + WebKit); Android later
+├── packages/
+│   └── EvoriKit/           Shared Swift code for macOS and iOS (omnibox, URL parsing)
 ├── docs/
 │   └── windows.md          Windows architecture, build and shortcut reference
+├── Cargo.toml              Rust workspace
+├── Makefile                One entry point for every app
 ├── CONTRIBUTING.md
 ├── PRIVACY.md
 ├── SECURITY.md
 └── THIRD_PARTY_NOTICES.md
 ```
+
+## Native Apps
+
+| App | Requires | Run |
+|---|---|---|
+| macOS | Xcode 16+ | `make macos` |
+| Windows / Linux | Rust stable (Linux also needs WebKitGTK) | `make windows` |
+| iOS | Xcode 26+, [XcodeGen](https://github.com/yonaskolb/XcodeGen) | `make ios` |
+
+`make test` runs the Swift, Rust and Electron test suites. The iOS Xcode project is generated from `mobile/ios/project.yml` and is not committed.
 
 ## Quick Start
 
