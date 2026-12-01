@@ -1,10 +1,10 @@
 # Dependencies & build outputs
 node_modules/
-apps/desktop/node_modules/
 apps/desktop/dist/
 apps/desktop/dist-electron/
 apps/desktop/release/
 apps/desktop/*.tsbuildinfo
+apps/desktop/build/icon.svg
 
 # Logs & local environment
 *.log
@@ -18,3 +18,4 @@ desktop.ini
 .vscode/
 .vs/
 scratch/
+.omc/
