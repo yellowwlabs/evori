@@ -15,7 +15,7 @@ interface StoredCredential {
 
 const FALLBACK_KEY = crypto
   .createHash('sha256')
-  .update(`surf-vault-${process.env.COMPUTERNAME || 'win'}-${process.env.USERNAME || 'user'}`)
+  .update(`evori-vault-${process.env.COMPUTERNAME || 'win'}-${process.env.USERNAME || 'user'}`)
   .digest();
 
 function encryptSecret(plain: string): { encryptedPassword: string; dpapi: boolean } {

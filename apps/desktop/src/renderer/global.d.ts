@@ -1,8 +1,8 @@
-import type { SurfApi } from '../preload/chromePreload';
+import type { EvoriApi } from '../preload/chromePreload';
 
 declare global {
   interface Window {
-    surf: SurfApi;
+    evori: EvoriApi;
   }
 }
 

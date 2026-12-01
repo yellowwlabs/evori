@@ -42,7 +42,7 @@ const html = `<!DOCTYPE html>
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http: blob:; font-src 'self' data:; connect-src 'self' https: http:;"
     />
-    <title>Surf</title>
+    <title>Evori</title>
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="stylesheet" href="./assets/main.css" />
   </head>
@@ -53,7 +53,7 @@ const html = `<!DOCTYPE html>
 </html>
 `;
 
-const logoSrc = path.join(rootDir, 'src', 'renderer', 'assets', 'surf-logo.png');
+const logoSrc = path.join(rootDir, 'src', 'renderer', 'assets', 'evori-logo.png');
 if (fs.existsSync(logoSrc)) {
   fs.copyFileSync(logoSrc, path.join(distDir, 'favicon.png'));
 }
@@ -62,8 +62,8 @@ fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
 if (watchMode) {
   const ctx = await esbuild.context(buildOptions);
   await ctx.watch();
-  console.log('Watching Surf renderer...');
+  console.log('Watching Evori renderer...');
 } else {
   await esbuild.build(buildOptions);
-  console.log('Built Surf renderer to dist/');
+  console.log('Built Evori renderer to dist/');
 }

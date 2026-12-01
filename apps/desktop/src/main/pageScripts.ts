@@ -31,7 +31,7 @@ export function buildReaderActivationScript(darkLook: 'light' | 'dark' | 'system
   ].join('');
 
   return `(function(){
-    if (window.__surfReaderOriginal) return true;
+    if (window.__evoriReaderOriginal) return true;
     var root = document.querySelector('article, [role="main"], main') || document.body;
     var candidates = Array.from(document.querySelectorAll('article, main, section, div'));
     var best = root;
@@ -52,7 +52,7 @@ export function buildReaderActivationScript(darkLook: 'light' | 'dark' | 'system
       if (score > bestScore) { bestScore = score; best = el; }
     }
     if (!best) return false;
-    window.__surfReaderOriginal = {
+    window.__evoriReaderOriginal = {
       html: document.body.innerHTML,
       bodyStyle: document.body.getAttribute('style'),
       docStyle: document.documentElement.getAttribute('style'),
@@ -94,7 +94,7 @@ export function buildReaderActivationScript(darkLook: 'light' | 'dark' | 'system
 
 export function buildCurtainPickerScript(): string {
   return `(function(){
-    if (window.__surfCurtainCleanup) { window.__surfCurtainCleanup(); return; }
+    if (window.__evoriCurtainCleanup) { window.__evoriCurtainCleanup(); return; }
     var box = document.createElement('div');
     box.id = 'office-curtain-box';
     box.style.cssText = 'position:fixed;pointer-events:none;z-index:2147483646;border:2px solid #171717;background:rgba(23,23,23,0.08);border-radius:6px;transition:all 60ms ease;display:none;';
@@ -167,14 +167,14 @@ export function buildCurtainPickerScript(): string {
       var r = current.getBoundingClientRect();
       var note = Math.round(r.width) + '×' + Math.round(r.height);
       cleanup();
-      window.dispatchEvent(new CustomEvent('__surf_curtain_picked', { detail: { selector: sel, label: lbl, note: note } }));
+      window.dispatchEvent(new CustomEvent('__evori_curtain_picked', { detail: { selector: sel, label: lbl, note: note } }));
     }
 
     function onKey(e) {
       if (e.key === 'Escape') {
         e.preventDefault();
         cleanup();
-        window.dispatchEvent(new CustomEvent('__surf_curtain_cancel'));
+        window.dispatchEvent(new CustomEvent('__evori_curtain_cancel'));
       }
     }
 
@@ -184,10 +184,10 @@ export function buildCurtainPickerScript(): string {
       document.removeEventListener('keydown', onKey, true);
       box.remove();
       tip.remove();
-      delete window.__surfCurtainCleanup;
+      delete window.__evoriCurtainCleanup;
     }
 
-    window.__surfCurtainCleanup = cleanup;
+    window.__evoriCurtainCleanup = cleanup;
     document.addEventListener('mousemove', onMove, true);
     document.addEventListener('click', onClick, true);
     document.addEventListener('keydown', onKey, true);

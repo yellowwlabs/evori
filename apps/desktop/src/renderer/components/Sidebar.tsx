@@ -89,7 +89,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           prefs.narrowStrip && wanted < Metrics.narrowLine
             ? Metrics.narrowLine - 10
             : Math.max(Metrics.sideMin, Math.min(Metrics.sideMax, wanted));
-        window.surf.updatePrefs({ columnWidth: finalW });
+        window.evori.updatePrefs({ columnWidth: finalW });
       }
       setLiveWidth(null);
       dragStartRef.current = null;
@@ -124,19 +124,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
           if (sourceId && sourceId !== tab.id) {
             const targetIdx = winState.tabs.findIndex((t) => t.id === tab.id);
             if (targetIdx !== -1) {
-              window.surf.reorderTab(sourceId, targetIdx, tab.groupId ?? null);
+              window.evori.reorderTab(sourceId, targetIdx, tab.groupId ?? null);
             }
           }
           setDraggedTabId(null);
         }}
-        onClick={() => window.surf.selectTab(tab.id)}
+        onClick={() => window.evori.selectTab(tab.id)}
         onContextMenu={(e) => {
           e.preventDefault();
           onOpenTabContextMenu(tab, e.clientX, e.clientY);
         }}
         onMouseEnter={() => setHoveredTabId(tab.id)}
         onMouseLeave={() => setHoveredTabId((prev) => (prev === tab.id ? null : prev))}
-        className="surf-press no-drag"
+        className="evori-press no-drag"
         style={{
           height: rowHeight,
           borderRadius: 8,
@@ -194,12 +194,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
             {(tab.playing || tab.audible || tab.muted) && (
               <button
-                className="surf-door"
+                className="evori-door"
                 style={{ width: 20, height: 20 }}
                 title={tab.muted ? 'Unmute tab' : 'Mute tab'}
                 onClick={(e) => {
                   e.stopPropagation();
-                  window.surf.toggleMuteTab(tab.id);
+                  window.evori.toggleMuteTab(tab.id);
                 }}
               >
                 {tab.muted ? <UIIcons.VolumeX size={12} /> : <UIIcons.Volume2 size={12} />}
@@ -207,12 +207,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
             {(isHovered || isActive) && (
               <button
-                className="surf-door"
+                className="evori-door"
                 style={{ width: 20, height: 20, opacity: isHovered ? 0.85 : 0.45 }}
                 title="Close Tab (Ctrl+W)"
                 onClick={(e) => {
                   e.stopPropagation();
-                  window.surf.closeTab(tab.id);
+                  window.evori.closeTab(tab.id);
                 }}
               >
                 <UIIcons.Close size={12} />
@@ -271,9 +271,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
               {prefs.foldButton && (
                 <button
-                  className="surf-door"
+                  className="evori-door"
                   title="Fold Sidebar (Ctrl+S)"
-                  onClick={() => window.surf.toggleFold()}
+                  onClick={() => window.evori.toggleFold()}
                 >
                   <UIIcons.PanelLeftClose size={14} />
                 </button>
@@ -281,30 +281,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {prefs.showNavigationButtons && prefs.addressPlace === 'side' && (
                 <>
                   <button
-                    className="surf-door"
+                    className="evori-door"
                     disabled={!activeTab?.canGoBack}
                     title="Back (Alt+Left)"
-                    onClick={() => activeTab && window.surf.goBack(activeTab.id)}
+                    onClick={() => activeTab && window.evori.goBack(activeTab.id)}
                   >
                     <UIIcons.ArrowLeft size={14} />
                   </button>
                   <button
-                    className="surf-door"
+                    className="evori-door"
                     disabled={!activeTab?.canGoForward}
                     title="Forward (Alt+Right)"
-                    onClick={() => activeTab && window.surf.goForward(activeTab.id)}
+                    onClick={() => activeTab && window.evori.goForward(activeTab.id)}
                   >
                     <UIIcons.ArrowRight size={14} />
                   </button>
                   <button
-                    className="surf-door"
+                    className="evori-door"
                     disabled={!activeTab || activeTab.isBlank}
                     title={activeTab?.loading ? 'Stop' : 'Reload (Ctrl+R)'}
                     onClick={() =>
                       activeTab &&
                       (activeTab.loading
-                        ? window.surf.stopTab(activeTab.id)
-                        : window.surf.reloadTab(activeTab.id))
+                        ? window.evori.stopTab(activeTab.id)
+                        : window.evori.reloadTab(activeTab.id))
                     }
                   >
                     {activeTab?.loading ? <UIIcons.Close size={13} /> : <UIIcons.Reload size={13} />}
@@ -315,7 +315,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
               {shared.profiles.length > 1 && (
                 <button
-                  className="surf-door"
+                  className="evori-door"
                   style={{ width: 'auto', padding: '0 7px', fontSize: 11, fontWeight: 500 }}
                   title="Switch Profile"
                   onClick={onOpenProfileMenu}
@@ -326,9 +326,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {prefs.doorsUp && shared.extensions.filter((e) => e.enabled && e.pinned).slice(0, 2).map((ext) => (
                 <button
                   key={ext.id}
-                  className="surf-door"
+                  className="evori-door"
                   title={ext.name}
-                  onClick={() => window.surf.openExtensionPopup(ext.id)}
+                  onClick={() => window.evori.openExtensionPopup(ext.id)}
                 >
                   {ext.iconUrl ? (
                     <img src={ext.iconUrl} alt="" width={14} height={14} style={{ borderRadius: 3 }} />
@@ -341,9 +341,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </>
         ) : (
           <button
-            className="surf-door"
+            className="evori-door"
             title="Unfold Sidebar"
-            onClick={() => window.surf.toggleFold()}
+            onClick={() => window.evori.toggleFold()}
           >
             <UIIcons.PanelLeft size={14} />
           </button>
@@ -380,9 +380,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             return (
               <button
                 key={tab.id}
-                className="surf-press"
+                className="evori-press"
                 title={tabDisplayTitle(tab)}
-                onClick={() => window.surf.selectTab(tab.id)}
+                onClick={() => window.evori.selectTab(tab.id)}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   onOpenTabContextMenu(tab, e.clientX, e.clientY);
@@ -434,7 +434,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <div key={group.id} style={{ marginBottom: 4 }}>
                 <div
                   onClick={() =>
-                    window.surf.updateTabGroup({ id: group.id, collapsed: !group.collapsed })
+                    window.evori.updateTabGroup({ id: group.id, collapsed: !group.collapsed })
                   }
                   onDoubleClick={() => {
                     setEditingGroupId(group.id);
@@ -450,7 +450,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     const sourceId = draggedTabId || e.dataTransfer.getData('text/plain');
                     if (sourceId) {
                       const targetIdx = winState.tabs.findIndex((t) => t.groupId === group.id);
-                      window.surf.reorderTab(
+                      window.evori.reorderTab(
                         sourceId,
                         targetIdx === -1 ? winState.tabs.length : targetIdx,
                         group.id
@@ -477,12 +477,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       value={groupDraft}
                       onChange={(e) => setGroupDraft(e.target.value)}
                       onBlur={() => {
-                        window.surf.updateTabGroup({ id: group.id, name: groupDraft || 'Group' });
+                        window.evori.updateTabGroup({ id: group.id, name: groupDraft || 'Group' });
                         setEditingGroupId(null);
                       }}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') {
-                          window.surf.updateTabGroup({ id: group.id, name: groupDraft || 'Group' });
+                          window.evori.updateTabGroup({ id: group.id, name: groupDraft || 'Group' });
                           setEditingGroupId(null);
                         } else if (e.key === 'Escape') {
                           setEditingGroupId(null);
@@ -523,8 +523,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* + New tab row matching Search screenshot */}
         <button
-          className="surf-press no-drag"
-          onClick={() => window.surf.newTab({ foreground: true })}
+          className="evori-press no-drag"
+          onClick={() => window.evori.newTab({ foreground: true })}
           style={{
             height: rowHeight,
             borderRadius: 8,
@@ -562,7 +562,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {(shared.bookmarks[winState.profileId] || []).slice(0, 12).map((b) => (
             <button
               key={b.id}
-              onClick={() => b.url && window.surf.newTab({ url: b.url, foreground: true })}
+              onClick={() => b.url && window.evori.newTab({ url: b.url, foreground: true })}
               style={{
                 width: '100%',
                 height: 24,
@@ -609,9 +609,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
               return (
                 <button
                   key={sp.id}
-                  onClick={() => window.surf.selectSpace(sp.id)}
+                  onClick={() => window.evori.selectSpace(sp.id)}
                   title={sp.name}
-                  className="surf-door"
+                  className="evori-door"
                   style={{
                     width: 24,
                     height: 24,
@@ -625,7 +625,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             })}
           </div>
           <button
-            className="surf-door"
+            className="evori-door"
             style={{ width: 22, height: 22 }}
             title="New Space"
             onClick={onOpenNewSpace}
@@ -656,39 +656,39 @@ export const Sidebar: React.FC<SidebarProps> = ({
           }}
         >
           <button
-            className="surf-door"
+            className="evori-door"
             title="Settings (Ctrl+,)"
-            onClick={() => window.surf.executeCommand('app.settings')}
+            onClick={() => window.evori.executeCommand('app.settings')}
           >
             <UIIcons.Settings size={14} />
           </button>
           <button
-            className="surf-door"
+            className="evori-door"
             title="History (Ctrl+H)"
-            onClick={() => window.surf.executeCommand('history.show')}
+            onClick={() => window.evori.executeCommand('history.show')}
           >
             <UIIcons.Clock size={14} />
           </button>
           <button
-            className="surf-door"
+            className="evori-door"
             title="Bookmarks (Ctrl+Shift+O)"
-            onClick={() => window.surf.executeCommand('bookmarks.show')}
+            onClick={() => window.evori.executeCommand('bookmarks.show')}
           >
             <UIIcons.BookOpen size={14} />
           </button>
           <button
-            className="surf-door"
+            className="evori-door"
             title="Downloads (Ctrl+Shift+J)"
             style={{
               color: activeDownloads.length > 0 ? 'var(--ink)' : undefined,
             }}
             onClick={() => {
               if (prefs.openDownloads === 'panel') {
-                window.surf.openSidePanel({ kind: 'downloads', title: 'Downloads' });
+                window.evori.openSidePanel({ kind: 'downloads', title: 'Downloads' });
               } else if (prefs.openDownloads === 'popover') {
                 onOpenDownloadsPopover();
               } else {
-                window.surf.executeCommand('history.downloads');
+                window.evori.executeCommand('history.downloads');
               }
             }}
           >
@@ -697,9 +697,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
         {!isNarrowIcons && (
           <button
-            className="surf-door"
+            className="evori-door"
             title="Passwords (Ctrl+Alt+L)"
-            onClick={() => window.surf.executeCommand('app.passwords')}
+            onClick={() => window.evori.executeCommand('app.passwords')}
           >
             <UIIcons.Key size={13} />
           </button>

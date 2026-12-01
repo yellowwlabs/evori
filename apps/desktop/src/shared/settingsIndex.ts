@@ -1,4 +1,4 @@
-// Surf Settings search index and section definitions
+// Evori Settings search index and section definitions
 
 export type SettingsPageId =
   | 'whatsNew'
@@ -76,7 +76,7 @@ export const SETTINGS_GROUPS: SettingsGroupDef[] = [
 ];
 
 export const SETTINGS_ITEMS: SettingsItemDef[] = [
-  { id: 'defaultBrowser', group: 'browser', title: 'Default web browser', detail: 'Open web links from other Windows apps in Surf.', words: ['default', 'links'] },
+  { id: 'defaultBrowser', group: 'browser', title: 'Default web browser', detail: 'Open web links from other Windows apps in Evori.', words: ['default', 'links'] },
   { id: 'importData', group: 'browser', title: 'Bring things over', detail: 'Import bookmarks, history and passwords from Chrome, Edge, Brave or Firefox.', words: ['import', 'chrome', 'edge'] },
   { id: 'startFresh', group: 'browser', title: 'Start with a fresh window', detail: 'Open with one clean tab instead of restoring your last session.' },
   { id: 'littleWindows', group: 'browser', title: 'Open external links in small windows', detail: 'Links from other apps open in a quiet floating window first.' },
@@ -86,7 +86,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   { id: 'askWhereToSave', group: 'downloads', title: 'Ask where to save each file', detail: 'Show the Windows Save As dialog before starting a download.' },
 
   { id: 'look', group: 'theme', title: 'Appearance', detail: 'Light, dark, or match Windows.', words: ['theme', 'dark mode', 'light mode'] },
-  { id: 'duskEnabled', group: 'theme', title: 'Darken light websites', detail: 'Turn bright pages dark when Surf is in dark mode (Ctrl+Shift+D per site).' },
+  { id: 'duskEnabled', group: 'theme', title: 'Darken light websites', detail: 'Turn bright pages dark when Evori is in dark mode (Ctrl+Shift+D per site).' },
   { id: 'sidebar', group: 'window', title: 'Show tabs in sidebar', detail: 'Keep tabs down the side instead of across the top (Ctrl+Shift+S).' },
   { id: 'sidePosition', group: 'window', title: 'Sidebar side', detail: 'Place the tab column on the left or right edge.' },
   { id: 'narrowStrip', group: 'window', title: 'Narrow to icons', detail: 'Collapse the sidebar to a slim icon strip when dragged narrow.' },
@@ -116,7 +116,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   { id: 'siteKeywords', group: 'search', title: 'Site search shortcuts', detail: 'Type a short keyword like yt or gh followed by space to search a site directly.' },
   { id: 'peekEnabled', group: 'links', title: 'Peek at links', detail: 'Modified-click a link to preview it in a floating overlay.' },
   { id: 'frontLinksBeside', group: 'links', title: 'Open links beside their page', detail: 'Place tabs opened from a page right next to it.' },
-  { id: 'readerFollowsLook', group: 'reading', title: 'Reading mode follows light and dark', detail: 'Match article reading view to Surf appearance.' },
+  { id: 'readerFollowsLook', group: 'reading', title: 'Reading mode follows light and dark', detail: 'Match article reading view to Evori appearance.' },
   { id: 'autoFloatVideo', group: 'video', title: 'Float playing video automatically', detail: 'Pop out video when switching away from a playing tab.' },
   { id: 'httpsOnly', group: 'pages', title: 'Prefer HTTPS', detail: 'Upgrade insecure links to HTTPS automatically when available.' },
 

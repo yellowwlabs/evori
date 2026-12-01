@@ -136,7 +136,7 @@ function convertChromiumBookmarkNode(raw: any): BookmarkNode | null {
 
 async function openSqliteCopy(dbPath: string): Promise<any | null> {
   if (!fs.existsSync(dbPath)) return null;
-  const tmpCopy = path.join(os.tmpdir(), `surf-import-${crypto.randomUUID()}.sqlite`);
+  const tmpCopy = path.join(os.tmpdir(), `evori-import-${crypto.randomUUID()}.sqlite`);
   try {
     fs.copyFileSync(dbPath, tmpCopy);
     const initSqlJs = require('sql.js');

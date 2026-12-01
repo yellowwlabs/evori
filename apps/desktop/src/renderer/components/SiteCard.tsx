@@ -83,7 +83,7 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
               <span>{isSecure ? 'Connection is private (HTTPS)' : 'Not private (HTTP)'}</span>
             </div>
           </div>
-          <button className="surf-door" onClick={onClose}>
+          <button className="evori-door" onClick={onClose}>
             <UIIcons.Close size={13} />
           </button>
         </div>
@@ -93,27 +93,27 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
         {/* Quick actions: Copy, Clean Copy, Print, DevTools */}
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             onClick={() => {
-              window.surf.copyText(tab.url, true);
+              window.evori.copyText(tab.url, true);
               onClose();
             }}
           >
             Copy Clean Link
           </button>
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             onClick={() => {
-              window.surf.printPage(tab.id);
+              window.evori.printPage(tab.id);
               onClose();
             }}
           >
             Print…
           </button>
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             onClick={() => {
-              window.surf.openDevTools(tab.id);
+              window.evori.openDevTools(tab.id);
               onClose();
             }}
           >
@@ -126,9 +126,9 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
           <span style={{ fontSize: 12.5, color: 'var(--ink)' }}>Page zoom</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <button
-              className="surf-pill-btn"
+              className="evori-pill-btn"
               style={{ height: 24, padding: '0 8px' }}
-              onClick={() => window.surf.setTabZoom(tab.id, Math.max(0.5, Number((tab.zoom - 0.1).toFixed(2))))}
+              onClick={() => window.evori.setTabZoom(tab.id, Math.max(0.5, Number((tab.zoom - 0.1).toFixed(2))))}
             >
               −
             </button>
@@ -136,9 +136,9 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
               {Math.round(tab.zoom * 100)}%
             </span>
             <button
-              className="surf-pill-btn"
+              className="evori-pill-btn"
               style={{ height: 24, padding: '0 8px' }}
-              onClick={() => window.surf.setTabZoom(tab.id, Math.min(2.5, Number((tab.zoom + 0.1).toFixed(2))))}
+              onClick={() => window.evori.setTabZoom(tab.id, Math.min(2.5, Number((tab.zoom + 0.1).toFixed(2))))}
             >
               +
             </button>
@@ -159,10 +159,10 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
               </div>
             </div>
             <button
-              className={`surf-switch ${shared.prefs.shieldEnabled && !shieldPaused ? 'on' : ''}`}
-              onClick={() => window.surf.setShieldPaused(host, !shieldPaused)}
+              className={`evori-switch ${shared.prefs.shieldEnabled && !shieldPaused ? 'on' : ''}`}
+              onClick={() => window.evori.setShieldPaused(host, !shieldPaused)}
             >
-              <span className="surf-switch-knob" />
+              <span className="evori-switch-knob" />
             </button>
           </div>
         )}
@@ -174,10 +174,10 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
             <div style={{ fontSize: 11, color: 'var(--muted)' }}>Never sleep under idle timeout</div>
           </div>
           <button
-            className={`surf-switch ${tab.keepAwake ? 'on' : ''}`}
-            onClick={() => window.surf.setKeepAwake(tab.id, !tab.keepAwake)}
+            className={`evori-switch ${tab.keepAwake ? 'on' : ''}`}
+            onClick={() => window.evori.setKeepAwake(tab.id, !tab.keepAwake)}
           >
-            <span className="surf-switch-knob" />
+            <span className="evori-switch-knob" />
           </button>
         </div>
 
@@ -185,10 +185,10 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span style={{ fontSize: 12.5, color: 'var(--ink)' }}>Reading mode</span>
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             style={{ height: 24 }}
             onClick={() => {
-              window.surf.toggleReaderMode(tab.id);
+              window.evori.toggleReaderMode(tab.id);
               onClose();
             }}
           >
@@ -200,10 +200,10 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ fontSize: 12.5, color: 'var(--ink)' }}>Darken page (Dusk)</span>
             <button
-              className={`surf-switch ${duskOn ? 'on' : ''}`}
-              onClick={() => window.surf.toggleDuskSite(host, !duskOn)}
+              className={`evori-switch ${duskOn ? 'on' : ''}`}
+              onClick={() => window.evori.toggleDuskSite(host, !duskOn)}
             >
-              <span className="surf-switch-knob" />
+              <span className="evori-switch-knob" />
             </button>
           </div>
         )}
@@ -217,20 +217,20 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
               </span>
               <div style={{ display: 'flex', gap: 6 }}>
                 <button
-                  className="surf-pill-btn"
+                  className="evori-pill-btn"
                   style={{ height: 24, fontSize: 11 }}
                   onClick={() => {
                     onClose();
-                    window.surf.startCurtainPicker(tab.id);
+                    window.evori.startCurtainPicker(tab.id);
                   }}
                 >
                   Hide…
                 </button>
                 {veils.length > 0 && (
                   <button
-                    className="surf-pill-btn"
+                    className="evori-pill-btn"
                     style={{ height: 24, fontSize: 11 }}
-                    onClick={() => window.surf.clearVeilsForHost(host)}
+                    onClick={() => window.evori.clearVeilsForHost(host)}
                   >
                     Restore all
                   </button>
@@ -254,10 +254,10 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
                       {v.label}
                     </span>
                     <button
-                      className="surf-door"
+                      className="evori-door"
                       style={{ width: 20, height: 20 }}
                       title="Show element again"
-                      onClick={() => window.surf.removeVeil(host, v.selector)}
+                      onClick={() => window.evori.removeVeil(host, v.selector)}
                     >
                       <UIIcons.Close size={11} />
                     </button>
@@ -279,9 +279,9 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
               >
                 <span>{p.permission}</span>
                 <button
-                  className="surf-pill-btn"
+                  className="evori-pill-btn"
                   style={{ height: 22, fontSize: 11 }}
-                  onClick={() => window.surf.setPermission(p.origin, p.permission, !p.allowed)}
+                  onClick={() => window.evori.setPermission(p.origin, p.permission, !p.allowed)}
                 >
                   {p.allowed ? 'Allowed' : 'Blocked'}
                 </button>
@@ -292,11 +292,11 @@ export const SiteCard: React.FC<SiteCardProps> = ({ winState, shared, onClose })
 
         {host && (
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             style={{ width: '100%', justifyContent: 'center', marginTop: 2 }}
             onClick={async () => {
-              await window.surf.clearSiteData(host);
-              window.surf.reloadTab(tab.id, true);
+              await window.evori.clearSiteData(host);
+              window.evori.reloadTab(tab.id, true);
               onClose();
             }}
           >

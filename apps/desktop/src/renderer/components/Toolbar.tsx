@@ -47,7 +47,7 @@ export const AddressLine: React.FC<{
       </span>
       {isWeb && (
         <button
-          className="surf-door"
+          className="evori-door"
           style={{ width: 22, height: 22 }}
           title="Site Settings"
           onClick={(e) => {
@@ -88,42 +88,42 @@ export const TopWindowBar: React.FC<{
       <div className="no-drag" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
         {winState.folded && (
           <button
-            className="surf-door"
+            className="evori-door"
             title="Show Sidebar (Ctrl+S)"
-            onClick={() => window.surf.toggleFold()}
+            onClick={() => window.evori.toggleFold()}
           >
             <UIIcons.PanelLeft size={14} />
           </button>
         )}
         {winState.isLittle && (
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             style={{ height: 24, fontSize: 11 }}
-            onClick={() => window.surf.keepLittleInBrowser()}
+            onClick={() => window.evori.keepLittleInBrowser()}
           >
-            Open in Surf
+            Open in Evori
           </button>
         )}
         {showPageToolbar && prefs.showNavigationButtons && (
           <>
             <button
-              className="surf-door"
+              className="evori-door"
               disabled={!activeTab?.canGoBack}
-              onClick={() => activeTab && window.surf.goBack(activeTab.id)}
+              onClick={() => activeTab && window.evori.goBack(activeTab.id)}
             >
               <UIIcons.ArrowLeft size={14} />
             </button>
             <button
-              className="surf-door"
+              className="evori-door"
               disabled={!activeTab?.canGoForward}
-              onClick={() => activeTab && window.surf.goForward(activeTab.id)}
+              onClick={() => activeTab && window.evori.goForward(activeTab.id)}
             >
               <UIIcons.ArrowRight size={14} />
             </button>
             <button
-              className="surf-door"
+              className="evori-door"
               disabled={!activeTab || activeTab.isBlank}
-              onClick={() => activeTab && window.surf.reloadTab(activeTab.id)}
+              onClick={() => activeTab && window.evori.reloadTab(activeTab.id)}
             >
               <UIIcons.Reload size={13} />
             </button>
@@ -146,7 +146,7 @@ export const TopWindowBar: React.FC<{
       <div className="no-drag" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
         {activeTab && !activeTab.isBlank && !activeTab.internalPage && (
           <button
-            className="surf-door"
+            className="evori-door"
             title="Site Settings"
             onClick={onOpenSiteCard}
           >
@@ -155,12 +155,12 @@ export const TopWindowBar: React.FC<{
         )}
         {prefs.sitesInPanel && (
           <button
-            className={`surf-door ${winState.sidePanel.shown ? 'active' : ''}`}
+            className={`evori-door ${winState.sidePanel.shown ? 'active' : ''}`}
             title="Toggle Side Panel"
             onClick={() =>
               winState.sidePanel.shown
-                ? window.surf.closeSidePanel()
-                : window.surf.openSidePanel({
+                ? window.evori.closeSidePanel()
+                : window.evori.openSidePanel({
                     kind: 'site',
                     url: 'https://claude.ai/new',
                     title: 'Claude',
@@ -202,9 +202,9 @@ export const BookmarksBar: React.FC<{
           key={b.id}
           onClick={() => {
             if (b.url && winState.activeTabId) {
-              void window.surf.navigateTab(winState.activeTabId, b.url);
+              void window.evori.navigateTab(winState.activeTabId, b.url);
             } else if (!b.url) {
-              window.surf.executeCommand('bookmarks.show');
+              window.evori.executeCommand('bookmarks.show');
             }
           }}
           title={b.url || b.title}

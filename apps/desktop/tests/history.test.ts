@@ -24,8 +24,8 @@ function sampleHistory(): HistoryEntry[] {
     },
     {
       id: 'h-recent-search',
-      url: 'https://www.google.com/search?q=surf+browser',
-      title: 'surf browser - Google Search',
+      url: 'https://www.google.com/search?q=evori+browser',
+      title: 'evori browser - Google Search',
       visitCount: 1,
       lastVisited: NOW - 20 * 60_000, // 20 minutes ago
       profileId: 'p1',
@@ -61,8 +61,8 @@ function sampleSearches(): SearchHistoryEntry[] {
   return [
     {
       id: 's-10m',
-      query: 'surf browser',
-      url: 'https://www.google.com/search?q=surf+browser',
+      query: 'evori browser',
+      url: 'https://www.google.com/search?q=evori+browser',
       engine: 'google',
       timestamp: NOW - 20 * 60_000,
       profileId: 'p1',

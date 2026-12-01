@@ -3,9 +3,9 @@ import { browserManager } from './browserManager';
 import { registerIpcHandlers } from './ipcHandlers';
 
 // Ensure AppUserModelId & product name for Windows 10/11 taskbar & notifications
-app.setName('Surf');
+app.setName('Evori');
 if (process.platform === 'win32') {
-  app.setAppUserModelId('com.surfbrowser.app');
+  app.setAppUserModelId('com.evori.app');
 }
 
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
@@ -13,7 +13,7 @@ if (!gotSingleInstanceLock) {
   app.quit();
 } else {
   app.on('second-instance', (_event, argv) => {
-    const urlArg = argv.find((arg) => /^(https?|surf|search):\/\//i.test(arg));
+    const urlArg = argv.find((arg) => /^(https?|evori|search):\/\//i.test(arg));
     if (urlArg) {
       browserManager.openExternalUrlInBestWindow(urlArg);
     } else {
@@ -31,12 +31,12 @@ if (!gotSingleInstanceLock) {
   });
 
   app.whenReady().then(() => {
-    // Remove default Windows application menu bar; Surf uses Search's clean frameless UI
+    // Remove default Windows application menu bar; Evori uses Search's clean frameless UI
     Menu.setApplicationMenu(null);
     registerIpcHandlers();
     browserManager.init();
 
-    const startupUrl = process.argv.find((arg) => /^(https?|surf|search):\/\//i.test(arg));
+    const startupUrl = process.argv.find((arg) => /^(https?|evori|search):\/\//i.test(arg));
     if (startupUrl) {
       browserManager.openExternalUrlInBestWindow(startupUrl);
     }

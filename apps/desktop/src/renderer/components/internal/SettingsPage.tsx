@@ -15,7 +15,7 @@ import {
   SettingsPageId,
 } from '../../../shared/settingsIndex';
 import { SHORTCUT_DEFINITIONS } from '../../utils/shortcuts';
-import { SurfPlateIcon, UIIcons } from '../Icons';
+import { EvoriPlateIcon, UIIcons } from '../Icons';
 
 const SettingRow: React.FC<{
   title: string;
@@ -44,8 +44,8 @@ const ToggleControl: React.FC<{ value: boolean; onChange: (v: boolean) => void }
   value,
   onChange,
 }) => (
-  <button className={`surf-switch ${value ? 'on' : ''}`} onClick={() => onChange(!value)}>
-    <span className="surf-switch-knob" />
+  <button className={`evori-switch ${value ? 'on' : ''}`} onClick={() => onChange(!value)}>
+    <span className="evori-switch-knob" />
   </button>
 );
 
@@ -153,7 +153,7 @@ export const SettingsPage: React.FC<{
     if (!pendingClear || clearBusy) return;
     setClearBusy(true);
     try {
-      const res = await window.surf.clearHistory({
+      const res = await window.evori.clearHistory({
         range: pendingClear.range,
         includeVisitedUrls: pendingClear.includeVisitedUrls,
         includeSearchHistory: pendingClear.includeSearchHistory,
@@ -183,8 +183,8 @@ export const SettingsPage: React.FC<{
       case 'defaultBrowser':
         return (
           <button
-            className="surf-pill-btn"
-            onClick={() => void window.surf.setAsDefaultBrowser()}
+            className="evori-pill-btn"
+            onClick={() => void window.evori.setAsDefaultBrowser()}
           >
             {shared.isDefaultBrowser ? 'Default ✓' : 'Make Default'}
           </button>
@@ -192,18 +192,18 @@ export const SettingsPage: React.FC<{
       case 'importData':
         return (
           <button
-            className="surf-pill-btn"
-            onClick={() => window.surf.executeCommand('file.import')}
+            className="evori-pill-btn"
+            onClick={() => window.evori.executeCommand('file.import')}
           >
             Open Importer
           </button>
         );
       case 'startFresh':
-        return <ToggleControl value={prefs.startFresh} onChange={(v) => window.surf.updatePrefs({ startFresh: v })} />;
+        return <ToggleControl value={prefs.startFresh} onChange={(v) => window.evori.updatePrefs({ startFresh: v })} />;
       case 'littleWindows':
-        return <ToggleControl value={prefs.littleWindowsForExternalLinks} onChange={(v) => window.surf.updatePrefs({ littleWindowsForExternalLinks: v })} />;
+        return <ToggleControl value={prefs.littleWindowsForExternalLinks} onChange={(v) => window.evori.updatePrefs({ littleWindowsForExternalLinks: v })} />;
       case 'sitesInPanel':
-        return <ToggleControl value={prefs.sitesInPanel} onChange={(v) => window.surf.updatePrefs({ sitesInPanel: v })} />;
+        return <ToggleControl value={prefs.sitesInPanel} onChange={(v) => window.evori.updatePrefs({ sitesInPanel: v })} />;
       case 'openDownloads':
         return (
           <SelectControl
@@ -213,7 +213,7 @@ export const SettingsPage: React.FC<{
               { value: 'popover', label: 'Floating by the button' },
               { value: 'panel', label: 'In the side panel' },
             ]}
-            onChange={(v) => window.surf.updatePrefs({ openDownloads: v as any })}
+            onChange={(v) => window.evori.updatePrefs({ openDownloads: v as any })}
           />
         );
       case 'downloadsFolder':
@@ -222,13 +222,13 @@ export const SettingsPage: React.FC<{
             <span style={{ fontSize: 11.5, color: 'var(--muted)', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {prefs.downloadsFolder}
             </span>
-            <button className="surf-pill-btn" onClick={() => void window.surf.chooseDownloadsFolder()}>
+            <button className="evori-pill-btn" onClick={() => void window.evori.chooseDownloadsFolder()}>
               Change…
             </button>
           </div>
         );
       case 'askWhereToSave':
-        return <ToggleControl value={prefs.askWhereToSave} onChange={(v) => window.surf.updatePrefs({ askWhereToSave: v })} />;
+        return <ToggleControl value={prefs.askWhereToSave} onChange={(v) => window.evori.updatePrefs({ askWhereToSave: v })} />;
 
       case 'look':
         return (
@@ -239,13 +239,13 @@ export const SettingsPage: React.FC<{
               { value: 'light', label: 'Light' },
               { value: 'dark', label: 'Dark' },
             ]}
-            onChange={(v) => window.surf.updatePrefs({ look: v as any })}
+            onChange={(v) => window.evori.updatePrefs({ look: v as any })}
           />
         );
       case 'duskEnabled':
-        return <ToggleControl value={prefs.duskEnabled} onChange={(v) => window.surf.updatePrefs({ duskEnabled: v })} />;
+        return <ToggleControl value={prefs.duskEnabled} onChange={(v) => window.evori.updatePrefs({ duskEnabled: v })} />;
       case 'sidebar':
-        return <ToggleControl value={prefs.sidebar} onChange={(v) => window.surf.updatePrefs({ sidebar: v })} />;
+        return <ToggleControl value={prefs.sidebar} onChange={(v) => window.evori.updatePrefs({ sidebar: v })} />;
       case 'sidePosition':
         return (
           <SelectControl
@@ -254,13 +254,13 @@ export const SettingsPage: React.FC<{
               { value: 'left', label: 'Left' },
               { value: 'right', label: 'Right' },
             ]}
-            onChange={(v) => window.surf.updatePrefs({ sidePosition: v as any })}
+            onChange={(v) => window.evori.updatePrefs({ sidePosition: v as any })}
           />
         );
       case 'narrowStrip':
-        return <ToggleControl value={prefs.narrowStrip} onChange={(v) => window.surf.updatePrefs({ narrowStrip: v })} />;
+        return <ToggleControl value={prefs.narrowStrip} onChange={(v) => window.evori.updatePrefs({ narrowStrip: v })} />;
       case 'compactStrip':
-        return <ToggleControl value={prefs.compactStrip} onChange={(v) => window.surf.updatePrefs({ compactStrip: v })} />;
+        return <ToggleControl value={prefs.compactStrip} onChange={(v) => window.evori.updatePrefs({ compactStrip: v })} />;
       case 'alwaysShowAddress':
         return (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -271,10 +271,10 @@ export const SettingsPage: React.FC<{
                   { value: 'side', label: 'Sidebar' },
                   { value: 'page', label: 'Above the page' },
                 ]}
-                onChange={(v) => window.surf.updatePrefs({ addressPlace: v as any })}
+                onChange={(v) => window.evori.updatePrefs({ addressPlace: v as any })}
               />
             )}
-            <ToggleControl value={prefs.alwaysShowAddress} onChange={(v) => window.surf.updatePrefs({ alwaysShowAddress: v })} />
+            <ToggleControl value={prefs.alwaysShowAddress} onChange={(v) => window.evori.updatePrefs({ alwaysShowAddress: v })} />
           </div>
         );
       case 'showBookmarksBar':
@@ -287,14 +287,14 @@ export const SettingsPage: React.FC<{
                   { value: 'top', label: 'Above page' },
                   { value: 'side', label: 'In sidebar' },
                 ]}
-                onChange={(v) => window.surf.updatePrefs({ bookmarksInSidebar: v === 'side' })}
+                onChange={(v) => window.evori.updatePrefs({ bookmarksInSidebar: v === 'side' })}
               />
             )}
-            <ToggleControl value={prefs.showBookmarksBar} onChange={(v) => window.surf.updatePrefs({ showBookmarksBar: v })} />
+            <ToggleControl value={prefs.showBookmarksBar} onChange={(v) => window.evori.updatePrefs({ showBookmarksBar: v })} />
           </div>
         );
       case 'foldButton':
-        return <ToggleControl value={prefs.foldButton} onChange={(v) => window.surf.updatePrefs({ foldButton: v })} />;
+        return <ToggleControl value={prefs.foldButton} onChange={(v) => window.evori.updatePrefs({ foldButton: v })} />;
       case 'glyph':
         return (
           <SelectControl
@@ -303,17 +303,17 @@ export const SettingsPage: React.FC<{
               { value: 'icons', label: 'Site icons' },
               { value: 'letters', label: 'Letters' },
             ]}
-            onChange={(v) => window.surf.updatePrefs({ glyph: v as any })}
+            onChange={(v) => window.evori.updatePrefs({ glyph: v as any })}
           />
         );
       case 'roomyTabs':
-        return <ToggleControl value={prefs.roomyTabs} onChange={(v) => window.surf.updatePrefs({ roomyTabs: v })} />;
+        return <ToggleControl value={prefs.roomyTabs} onChange={(v) => window.evori.updatePrefs({ roomyTabs: v })} />;
       case 'highContrastText':
-        return <ToggleControl value={prefs.highContrastText} onChange={(v) => window.surf.updatePrefs({ highContrastText: v })} />;
+        return <ToggleControl value={prefs.highContrastText} onChange={(v) => window.evori.updatePrefs({ highContrastText: v })} />;
       case 'reducedMotion':
-        return <ToggleControl value={prefs.reducedMotion} onChange={(v) => window.surf.updatePrefs({ reducedMotion: v })} />;
+        return <ToggleControl value={prefs.reducedMotion} onChange={(v) => window.evori.updatePrefs({ reducedMotion: v })} />;
       case 'showTabMemory':
-        return <ToggleControl value={prefs.showTabMemory} onChange={(v) => window.surf.updatePrefs({ showTabMemory: v })} />;
+        return <ToggleControl value={prefs.showTabMemory} onChange={(v) => window.evori.updatePrefs({ showTabMemory: v })} />;
 
       case 'newTabPlace':
         return (
@@ -324,11 +324,11 @@ export const SettingsPage: React.FC<{
               { value: 'next', label: 'Next to current tab' },
               { value: 'top', label: 'At the top' },
             ]}
-            onChange={(v) => window.surf.updatePrefs({ newTabPlace: v as any })}
+            onChange={(v) => window.evori.updatePrefs({ newTabPlace: v as any })}
           />
         );
       case 'leaveNewTabAfterLast':
-        return <ToggleControl value={prefs.leaveNewTabAfterLast} onChange={(v) => window.surf.updatePrefs({ leaveNewTabAfterLast: v })} />;
+        return <ToggleControl value={prefs.leaveNewTabAfterLast} onChange={(v) => window.evori.updatePrefs({ leaveNewTabAfterLast: v })} />;
       case 'tabLifeHours':
         return (
           <SelectControl
@@ -340,11 +340,11 @@ export const SettingsPage: React.FC<{
               { value: 168, label: 'After a week' },
               { value: 720, label: 'After a month' },
             ]}
-            onChange={(v) => window.surf.updatePrefs({ tabLifeHours: Number(v) as any })}
+            onChange={(v) => window.evori.updatePrefs({ tabLifeHours: Number(v) as any })}
           />
         );
       case 'undoReopensTab':
-        return <ToggleControl value={prefs.undoReopensTab} onChange={(v) => window.surf.updatePrefs({ undoReopensTab: v })} />;
+        return <ToggleControl value={prefs.undoReopensTab} onChange={(v) => window.evori.updatePrefs({ undoReopensTab: v })} />;
       case 'sleepAfterMinutes':
         return (
           <SelectControl
@@ -356,67 +356,67 @@ export const SettingsPage: React.FC<{
               { value: 60, label: '1 hour' },
               { value: 180, label: '3 hours' },
             ]}
-            onChange={(v) => window.surf.updatePrefs({ sleepAfterMinutes: Number(v) })}
+            onChange={(v) => window.evori.updatePrefs({ sleepAfterMinutes: Number(v) })}
           />
         );
       case 'splitView':
-        return <ToggleControl value={prefs.splitView} onChange={(v) => window.surf.updatePrefs({ splitView: v })} />;
+        return <ToggleControl value={prefs.splitView} onChange={(v) => window.evori.updatePrefs({ splitView: v })} />;
       case 'splitControls':
-        return <ToggleControl value={prefs.splitControls} onChange={(v) => window.surf.updatePrefs({ splitControls: v })} />;
+        return <ToggleControl value={prefs.splitControls} onChange={(v) => window.evori.updatePrefs({ splitControls: v })} />;
       case 'tabSwitcherKeys':
-        return <ToggleControl value={prefs.tabSwitcherKeys} onChange={(v) => window.surf.updatePrefs({ tabSwitcherKeys: v })} />;
+        return <ToggleControl value={prefs.tabSwitcherKeys} onChange={(v) => window.evori.updatePrefs({ tabSwitcherKeys: v })} />;
 
       case 'searchEngine':
         return (
           <SelectControl
             value={prefs.searchEngine}
             options={SEARCH_ENGINES.map((e) => ({ value: e.id, label: e.title }))}
-            onChange={(v) => window.surf.updatePrefs({ searchEngine: v as SearchEngineId })}
+            onChange={(v) => window.evori.updatePrefs({ searchEngine: v as SearchEngineId })}
           />
         );
       case 'searchSuggestions':
-        return <ToggleControl value={prefs.searchSuggestions} onChange={(v) => window.surf.updatePrefs({ searchSuggestions: v })} />;
+        return <ToggleControl value={prefs.searchSuggestions} onChange={(v) => window.evori.updatePrefs({ searchSuggestions: v })} />;
       case 'peekEnabled':
-        return <ToggleControl value={prefs.peekEnabled} onChange={(v) => window.surf.updatePrefs({ peekEnabled: v })} />;
+        return <ToggleControl value={prefs.peekEnabled} onChange={(v) => window.evori.updatePrefs({ peekEnabled: v })} />;
       case 'frontLinksBeside':
-        return <ToggleControl value={prefs.frontLinksBeside} onChange={(v) => window.surf.updatePrefs({ frontLinksBeside: v })} />;
+        return <ToggleControl value={prefs.frontLinksBeside} onChange={(v) => window.evori.updatePrefs({ frontLinksBeside: v })} />;
       case 'readerFollowsLook':
-        return <ToggleControl value={prefs.readerFollowsLook} onChange={(v) => window.surf.updatePrefs({ readerFollowsLook: v })} />;
+        return <ToggleControl value={prefs.readerFollowsLook} onChange={(v) => window.evori.updatePrefs({ readerFollowsLook: v })} />;
       case 'autoFloatVideo':
-        return <ToggleControl value={prefs.autoFloatVideo} onChange={(v) => window.surf.updatePrefs({ autoFloatVideo: v })} />;
+        return <ToggleControl value={prefs.autoFloatVideo} onChange={(v) => window.evori.updatePrefs({ autoFloatVideo: v })} />;
       case 'httpsOnly':
-        return <ToggleControl value={prefs.httpsOnly} onChange={(v) => window.surf.updatePrefs({ httpsOnly: v })} />;
+        return <ToggleControl value={prefs.httpsOnly} onChange={(v) => window.evori.updatePrefs({ httpsOnly: v })} />;
 
       case 'usesSpaces':
-        return <ToggleControl value={prefs.usesSpaces} onChange={(v) => window.surf.updatePrefs({ usesSpaces: v })} />;
+        return <ToggleControl value={prefs.usesSpaces} onChange={(v) => window.evori.updatePrefs({ usesSpaces: v })} />;
       case 'usesTabGroups':
-        return <ToggleControl value={prefs.usesTabGroups} onChange={(v) => window.surf.updatePrefs({ usesTabGroups: v })} />;
+        return <ToggleControl value={prefs.usesTabGroups} onChange={(v) => window.evori.updatePrefs({ usesTabGroups: v })} />;
       case 'pinFolders':
-        return <ToggleControl value={prefs.pinFolders} onChange={(v) => window.surf.updatePrefs({ pinFolders: v })} />;
+        return <ToggleControl value={prefs.pinFolders} onChange={(v) => window.evori.updatePrefs({ pinFolders: v })} />;
       case 'pinsPeek':
-        return <ToggleControl value={prefs.pinsPeek} onChange={(v) => window.surf.updatePrefs({ pinsPeek: v })} />;
+        return <ToggleControl value={prefs.pinsPeek} onChange={(v) => window.evori.updatePrefs({ pinsPeek: v })} />;
       case 'addressCommands':
-        return <ToggleControl value={prefs.addressCommands} onChange={(v) => window.surf.updatePrefs({ addressCommands: v })} />;
+        return <ToggleControl value={prefs.addressCommands} onChange={(v) => window.evori.updatePrefs({ addressCommands: v })} />;
       case 'homeGridOnNewTab':
-        return <ToggleControl value={prefs.homeGridOnNewTab} onChange={(v) => window.surf.updatePrefs({ homeGridOnNewTab: v })} />;
+        return <ToggleControl value={prefs.homeGridOnNewTab} onChange={(v) => window.evori.updatePrefs({ homeGridOnNewTab: v })} />;
       case 'recentOnNewTab':
-        return <ToggleControl value={prefs.recentOnNewTab} onChange={(v) => window.surf.updatePrefs({ recentOnNewTab: v })} />;
+        return <ToggleControl value={prefs.recentOnNewTab} onChange={(v) => window.evori.updatePrefs({ recentOnNewTab: v })} />;
 
       case 'offerSavePasswords':
-        return <ToggleControl value={prefs.offerSavePasswords} onChange={(v) => window.surf.updatePrefs({ offerSavePasswords: v })} />;
+        return <ToggleControl value={prefs.offerSavePasswords} onChange={(v) => window.evori.updatePrefs({ offerSavePasswords: v })} />;
       case 'autofillForms':
-        return <ToggleControl value={prefs.autofillForms} onChange={(v) => window.surf.updatePrefs({ autofillForms: v })} />;
+        return <ToggleControl value={prefs.autofillForms} onChange={(v) => window.evori.updatePrefs({ autofillForms: v })} />;
 
       case 'shieldEnabled':
-        return <ToggleControl value={prefs.shieldEnabled} onChange={(v) => window.surf.updatePrefs({ shieldEnabled: v })} />;
+        return <ToggleControl value={prefs.shieldEnabled} onChange={(v) => window.evori.updatePrefs({ shieldEnabled: v })} />;
       case 'preventCrossSiteTracking':
-        return <ToggleControl value={prefs.preventCrossSiteTracking} onChange={(v) => window.surf.updatePrefs({ preventCrossSiteTracking: v })} />;
+        return <ToggleControl value={prefs.preventCrossSiteTracking} onChange={(v) => window.evori.updatePrefs({ preventCrossSiteTracking: v })} />;
       case 'cleanCopiedLinks':
-        return <ToggleControl value={prefs.cleanCopiedLinks} onChange={(v) => window.surf.updatePrefs({ cleanCopiedLinks: v })} />;
+        return <ToggleControl value={prefs.cleanCopiedLinks} onChange={(v) => window.evori.updatePrefs({ cleanCopiedLinks: v })} />;
       case 'clearBrowsingHistory':
         return (
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             onClick={() => {
               setQuery('');
               setPage('privacy');
@@ -426,7 +426,7 @@ export const SettingsPage: React.FC<{
           </button>
         );
       case 'siteNotifications':
-        return <ToggleControl value={prefs.siteNotifications} onChange={(v) => window.surf.updatePrefs({ siteNotifications: v })} />;
+        return <ToggleControl value={prefs.siteNotifications} onChange={(v) => window.evori.updatePrefs({ siteNotifications: v })} />;
       default:
         return null;
     }
@@ -536,9 +536,9 @@ export const SettingsPage: React.FC<{
             </div>
           ) : page === 'whatsNew' ? (
             <div>
-              <h2 style={{ fontSize: 20, fontWeight: 600, margin: '0 0 12px' }}>What’s New in Surf</h2>
+              <h2 style={{ fontSize: 20, fontWeight: 600, margin: '0 0 12px' }}>What’s New in Evori</h2>
               <div style={{ border: '1px solid var(--hairline)', borderRadius: 12, padding: 18, lineHeight: 1.65 }}>
-                <div style={{ fontWeight: 600, marginBottom: 6 }}>Surf 1.0 for Windows 10 & Windows 11</div>
+                <div style={{ fontWeight: 600, marginBottom: 6 }}>Evori 1.0 for Windows 10 & Windows 11</div>
                 <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--muted)', fontSize: 13 }}>
                   <li>Faithful Search Browser interface with vertical sidebar, pinned squares, tab groups, and top strip mode.</li>
                   <li>Spaces with separate cookie partitions, colors, icons, and multiple isolated Profiles.</li>
@@ -550,8 +550,8 @@ export const SettingsPage: React.FC<{
             </div>
           ) : page === 'about' ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 32, gap: 10 }}>
-              <SurfPlateIcon size={72} />
-              <div style={{ fontSize: 20, fontWeight: 600, marginTop: 6 }}>Surf</div>
+              <EvoriPlateIcon size={72} />
+              <div style={{ fontSize: 20, fontWeight: 600, marginTop: 6 }}>Evori</div>
               <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
                 Version {shared.version} · Windows 10/11 (Chromium)
               </div>
@@ -568,8 +568,8 @@ export const SettingsPage: React.FC<{
                   {(['off', 'solid', 'gradient', 'image'] as const).map((fam) => (
                     <button
                       key={fam}
-                      className={`surf-pill-btn ${prefs.homeTheme === fam ? 'primary' : ''}`}
-                      onClick={() => window.surf.updatePrefs({ homeTheme: fam })}
+                      className={`evori-pill-btn ${prefs.homeTheme === fam ? 'primary' : ''}`}
+                      onClick={() => window.evori.updatePrefs({ homeTheme: fam })}
                     >
                       {fam === 'off' ? 'Off' : fam === 'solid' ? 'Solid colour' : fam === 'gradient' ? 'Gradient' : 'Image'}
                     </button>
@@ -582,7 +582,7 @@ export const SettingsPage: React.FC<{
                       <button
                         key={hex}
                         onClick={() =>
-                          window.surf.updatePrefs({ homeTuning: { ...prefs.homeTuning, solid: hex } })
+                          window.evori.updatePrefs({ homeTuning: { ...prefs.homeTuning, solid: hex } })
                         }
                         style={{
                           width: 28,
@@ -603,7 +603,7 @@ export const SettingsPage: React.FC<{
                       <button
                         key={g.id}
                         onClick={() =>
-                          window.surf.updatePrefs({
+                          window.evori.updatePrefs({
                             homeTuning: {
                               ...prefs.homeTuning,
                               gradientA: g.a,
@@ -632,8 +632,8 @@ export const SettingsPage: React.FC<{
                 {prefs.homeTheme === 'image' && (
                   <div>
                     <button
-                      className="surf-pill-btn primary"
-                      onClick={() => void window.surf.chooseThemeImage()}
+                      className="evori-pill-btn primary"
+                      onClick={() => void window.evori.chooseThemeImage()}
                     >
                       Choose Image…
                     </button>
@@ -650,7 +650,7 @@ export const SettingsPage: React.FC<{
                       step={0.05}
                       value={prefs.homeTuning.intensity}
                       onChange={(e) =>
-                        window.surf.updatePrefs({
+                        window.evori.updatePrefs({
                           homeTuning: { ...prefs.homeTuning, intensity: Number(e.target.value) },
                         })
                       }
@@ -681,13 +681,13 @@ export const SettingsPage: React.FC<{
                     }}
                   />
                   <button
-                    className="surf-pill-btn primary"
+                    className="evori-pill-btn primary"
                     disabled={extBusy || !extUrl.trim()}
                     onClick={async () => {
                       setExtBusy(true);
                       setExtError('');
                       try {
-                        await window.surf.installExtensionUrl(extUrl);
+                        await window.evori.installExtensionUrl(extUrl);
                         setExtUrl('');
                       } catch (err: any) {
                         setExtError(err?.message || 'Failed to install extension.');
@@ -699,8 +699,8 @@ export const SettingsPage: React.FC<{
                     {extBusy ? 'Adding…' : 'Add'}
                   </button>
                   <button
-                    className="surf-pill-btn"
-                    onClick={() => void window.surf.addUnpackedExtension()}
+                    className="evori-pill-btn"
+                    onClick={() => void window.evori.addUnpackedExtension()}
                   >
                     Load Unpacked…
                   </button>
@@ -745,31 +745,31 @@ export const SettingsPage: React.FC<{
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <button
-                          className="surf-pill-btn"
+                          className="evori-pill-btn"
                           style={{ height: 24, fontSize: 11 }}
-                          onClick={() => window.surf.pinExtension(ext.id, !ext.pinned)}
+                          onClick={() => window.evori.pinExtension(ext.id, !ext.pinned)}
                         >
                           {ext.pinned ? 'Pinned' : 'Pin'}
                         </button>
                         {!ext.fromStore && (
                           <button
-                            className="surf-pill-btn"
+                            className="evori-pill-btn"
                             style={{ height: 24, fontSize: 11 }}
-                            onClick={() => window.surf.reloadExtension(ext.id)}
+                            onClick={() => window.evori.reloadExtension(ext.id)}
                           >
                             Reload
                           </button>
                         )}
                         <button
-                          className="surf-pill-btn"
+                          className="evori-pill-btn"
                           style={{ height: 24, fontSize: 11 }}
-                          onClick={() => window.surf.removeExtension(ext.id)}
+                          onClick={() => window.evori.removeExtension(ext.id)}
                         >
                           Remove
                         </button>
                         <ToggleControl
                           value={ext.enabled}
-                          onChange={(v) => window.surf.toggleExtension(ext.id, v)}
+                          onChange={(v) => window.evori.toggleExtension(ext.id, v)}
                         />
                       </div>
                     </div>
@@ -863,11 +863,11 @@ export const SettingsPage: React.FC<{
                           {prof.name}
                         </span>
                         <div style={{ display: 'flex', gap: 6 }}>
-                          <button className="surf-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.surf.openProfileWindow(prof.id)}>
+                          <button className="evori-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.evori.openProfileWindow(prof.id)}>
                             Open Window
                           </button>
                           {shared.profiles.length > 1 && prof.id !== '00000000-0000-0000-0000-0000000000a1' && (
-                            <button className="surf-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.surf.deleteProfile(prof.id)}>
+                            <button className="evori-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.evori.deleteProfile(prof.id)}>
                               Delete
                             </button>
                           )}
@@ -891,10 +891,10 @@ export const SettingsPage: React.FC<{
                         }}
                       />
                       <button
-                        className="surf-pill-btn primary"
+                        className="evori-pill-btn primary"
                         onClick={async () => {
                           if (!newProfileName.trim()) return;
-                          await window.surf.createProfile(newProfileName.trim());
+                          await window.evori.createProfile(newProfileName.trim());
                           setNewProfileName('');
                         }}
                       >
@@ -920,9 +920,9 @@ export const SettingsPage: React.FC<{
                           <strong>{kw.name}</strong> — <span style={{ color: 'var(--muted)' }}>{kw.template}</span>
                         </span>
                         <button
-                          className="surf-door"
+                          className="evori-door"
                           onClick={() =>
-                            window.surf.updatePrefs({
+                            window.evori.updatePrefs({
                               siteKeywords: prefs.siteKeywords.filter((k) => k.id !== kw.id),
                             })
                           }
@@ -951,10 +951,10 @@ export const SettingsPage: React.FC<{
                         style={{ flex: 1, height: 28, padding: '0 8px', borderRadius: 7, border: '1px solid var(--hairline)', background: 'var(--hover)', color: 'var(--ink)', fontSize: 12 }}
                       />
                       <button
-                        className="surf-pill-btn"
+                        className="evori-pill-btn"
                         onClick={() => {
                           if (!newKw.keyword.trim() || !newKw.template.includes('%s')) return;
-                          window.surf.updatePrefs({
+                          window.evori.updatePrefs({
                             siteKeywords: [
                               ...prefs.siteKeywords,
                               {
@@ -983,9 +983,9 @@ export const SettingsPage: React.FC<{
                         Browsing History
                       </div>
                       <button
-                        className="surf-pill-btn"
+                        className="evori-pill-btn"
                         style={{ height: 24, fontSize: 11.5 }}
-                        onClick={() => window.surf.executeCommand('history.show')}
+                        onClick={() => window.evori.executeCommand('history.show')}
                       >
                         View History
                       </button>
@@ -1006,13 +1006,13 @@ export const SettingsPage: React.FC<{
                             Clear browsing and search history
                           </div>
                           <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
-                            Stored in Surf: {shared.history.length} visited{' '}
+                            Stored in Evori: {shared.history.length} visited{' '}
                             {shared.history.length === 1 ? 'URL' : 'URLs'} · {(shared.searchHistory || []).length} search{' '}
                             {(shared.searchHistory || []).length === 1 ? 'query' : 'queries'}
                           </div>
                         </div>
                         <button
-                          className="surf-pill-btn"
+                          className="evori-pill-btn"
                           disabled={shared.history.length === 0 && (shared.searchHistory || []).length === 0}
                           onClick={() => openClearDialog('all', true, true)}
                         >
@@ -1036,7 +1036,7 @@ export const SettingsPage: React.FC<{
                               <button
                                 key={opt.id}
                                 type="button"
-                                className={`surf-pill-btn ${active ? 'primary' : ''}`}
+                                className={`evori-pill-btn ${active ? 'primary' : ''}`}
                                 aria-pressed={active}
                                 onClick={() => {
                                   setHistoryRange(opt.id);
@@ -1121,7 +1121,7 @@ export const SettingsPage: React.FC<{
                           {clearStatus || ''}
                         </div>
                         <button
-                          className="surf-pill-btn primary"
+                          className="evori-pill-btn primary"
                           disabled={
                             (!clearVisitedUrls && !clearSearchHistory) ||
                             (selectedCounts.matchingUrls === 0 && selectedCounts.matchingSearches === 0)
@@ -1146,10 +1146,10 @@ export const SettingsPage: React.FC<{
                             <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>{f.ruleCount} rules</div>
                           </div>
                           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                            <button className="surf-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.surf.removeCustomFilter(f.id)}>
+                            <button className="evori-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.evori.removeCustomFilter(f.id)}>
                               Remove
                             </button>
-                            <ToggleControl value={f.enabled} onChange={(v) => window.surf.toggleCustomFilter(f.id, v)} />
+                            <ToggleControl value={f.enabled} onChange={(v) => window.evori.toggleCustomFilter(f.id, v)} />
                           </div>
                         </div>
                       ))}
@@ -1168,10 +1168,10 @@ export const SettingsPage: React.FC<{
                       />
                       <div>
                         <button
-                          className="surf-pill-btn"
+                          className="evori-pill-btn"
                           onClick={async () => {
                             if (!filterInput.rules.trim()) return;
-                            await window.surf.addCustomFilter(filterInput.name || 'Custom List', filterInput.rules);
+                            await window.evori.addCustomFilter(filterInput.name || 'Custom List', filterInput.rules);
                             setFilterInput({ name: '', rules: '' });
                           }}
                         >
@@ -1186,8 +1186,8 @@ export const SettingsPage: React.FC<{
               {page === 'passwords' && (
                 <div>
                   <button
-                    className="surf-pill-btn primary"
-                    onClick={() => window.surf.executeCommand('app.passwords')}
+                    className="evori-pill-btn primary"
+                    onClick={() => window.evori.executeCommand('app.passwords')}
                   >
                     Open Saved Passwords ({shared.credentials.length})
                   </button>
@@ -1264,7 +1264,7 @@ export const SettingsPage: React.FC<{
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 4 }}>
               <button
                 type="button"
-                className="surf-pill-btn"
+                className="evori-pill-btn"
                 disabled={clearBusy}
                 onClick={() => setPendingClear(null)}
               >
@@ -1272,7 +1272,7 @@ export const SettingsPage: React.FC<{
               </button>
               <button
                 type="button"
-                className="surf-pill-btn"
+                className="evori-pill-btn"
                 disabled={clearBusy}
                 style={{
                   background: '#c8372d',

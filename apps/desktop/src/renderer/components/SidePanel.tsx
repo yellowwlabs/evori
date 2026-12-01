@@ -49,7 +49,7 @@ export const SidePanel: React.FC<{
       if (startRef.current) {
         const delta = startRef.current.x - ev.clientX;
         const finalW = Math.max(Metrics.sidePanelMin, Math.min(Metrics.sidePanelMax, startRef.current.w + delta));
-        window.surf.updatePrefs({ sidePanelWidth: finalW });
+        window.evori.updatePrefs({ sidePanelWidth: finalW });
       }
       setLiveW(null);
       startRef.current = null;
@@ -107,7 +107,7 @@ export const SidePanel: React.FC<{
             return (
               <button
                 key={s.name}
-                onClick={() => window.surf.openSidePanel({ kind: 'site', url: s.url, title: s.name })}
+                onClick={() => window.evori.openSidePanel({ kind: 'site', url: s.url, title: s.name })}
                 style={{
                   height: 24,
                   padding: '0 8px',
@@ -125,7 +125,7 @@ export const SidePanel: React.FC<{
             );
           })}
           <button
-            onClick={() => window.surf.openSidePanel({ kind: 'downloads', title: 'Downloads' })}
+            onClick={() => window.evori.openSidePanel({ kind: 'downloads', title: 'Downloads' })}
             style={{
               height: 24,
               padding: '0 8px',
@@ -142,10 +142,10 @@ export const SidePanel: React.FC<{
           </button>
         </div>
         <button
-          className="surf-door"
+          className="evori-door"
           style={{ width: 22, height: 22 }}
           title="Close Side Panel"
-          onClick={() => window.surf.closeSidePanel()}
+          onClick={() => window.evori.closeSidePanel()}
         >
           <UIIcons.Close size={12} />
         </button>
@@ -182,10 +182,10 @@ export const SidePanel: React.FC<{
                 <div style={{ display: 'flex', gap: 6, marginTop: 4 }}>
                   {d.state === 'completed' && (
                     <>
-                      <button className="surf-pill-btn" style={{ height: 22, fontSize: 11 }} onClick={() => window.surf.openDownload(d.id)}>
+                      <button className="evori-pill-btn" style={{ height: 22, fontSize: 11 }} onClick={() => window.evori.openDownload(d.id)}>
                         Open
                       </button>
-                      <button className="surf-pill-btn" style={{ height: 22, fontSize: 11 }} onClick={() => window.surf.revealDownload(d.id)}>
+                      <button className="evori-pill-btn" style={{ height: 22, fontSize: 11 }} onClick={() => window.evori.revealDownload(d.id)}>
                         Show in Explorer
                       </button>
                     </>

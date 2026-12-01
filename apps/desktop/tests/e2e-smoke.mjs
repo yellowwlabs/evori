@@ -1,4 +1,4 @@
-// End-to-end smoke & persistence test for Surf Electron main process & renderer
+// End-to-end smoke & persistence test for Evori Electron main process & renderer
 import { spawn } from 'child_process';
 import electronPath from 'electron';
 import fs from 'fs';
@@ -14,17 +14,17 @@ const electronExe = electronPath;
 // Spin up a real local HTTP server to verify actual Chromium page loading, title, history, Shield, etc.
 const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end('<!doctype html><html><head><title>Surf Local Page</title></head><body><h1>Hello Surf</h1></body></html>');
+  res.end('<!doctype html><html><head><title>Evori Local Page</title></head><body><h1>Hello Evori</h1></body></html>');
 });
 
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const { port } = server.address();
 const testUrl = `http://127.0.0.1:${port}/hello`;
 
-const dataUrl = 'data:text/html,<title>Surf Local Page</title><h1>Hello Surf</h1>';
+const dataUrl = 'data:text/html,<title>Evori Local Page</title><h1>Hello Evori</h1>';
 
-const smokeScript = path.join(os.tmpdir(), 'surf-e2e-smoke.cjs');
-const tempDataDir = path.join(os.tmpdir(), `surf-smoke-${Date.now()}`);
+const smokeScript = path.join(os.tmpdir(), 'evori-e2e-smoke.cjs');
+const tempDataDir = path.join(os.tmpdir(), `evori-smoke-${Date.now()}`);
 fs.mkdirSync(tempDataDir, { recursive: true });
 
 fs.writeFileSync(
@@ -36,8 +36,8 @@ const assert = require('assert');
 const fs = require('fs');
 
 app.setPath('userData', ${JSON.stringify(tempDataDir)});
-process.env.SURF_PROBE = 'smoke';
-process.env.SURF_HEADLESS = '1';
+process.env.EVORI_PROBE = 'smoke';
+process.env.EVORI_HEADLESS = '1';
 
 const { browserManager } = require(${JSON.stringify(path.join(rootDir, 'dist-electron', 'main', 'browserManager.js'))});
 const { registerIpcHandlers } = require(${JSON.stringify(path.join(rootDir, 'dist-electron', 'main', 'ipcHandlers.js'))});
@@ -65,7 +65,7 @@ app.whenReady().then(async () => {
     snap = browserManager.getWindowSnapshot(winId);
     const loadedTab = snap.tabs.find(t => t.id === tab2.id);
     assert(loadedTab && loadedTab.url.startsWith('data:text/html'), 'Tab navigated to HTML page');
-    assert.strictEqual(loadedTab.title, 'Surf Local Page', 'WebContents updated page title');
+    assert.strictEqual(loadedTab.title, 'Evori Local Page', 'WebContents updated page title');
 
     // Verify Split View
     browserManager.splitTab(winId, tab2.id);
@@ -76,7 +76,7 @@ app.whenReady().then(async () => {
     assert.strictEqual(snap.splits.length, 0, 'Split view separated');
 
     // Verify Bookmarks, History + Search History clearing preserves bookmarks & passwords
-    const httpsTab = await browserManager.newTab(winId, { url: 'https://example.com/surf-test', foreground: false });
+    const httpsTab = await browserManager.newTab(winId, { url: 'https://example.com/evori-test', foreground: false });
     browserManager.toggleBookmarkForTab(winId, httpsTab.id);
     const savedCred = vault.saveCredential('example.com', 'alice@example.com', 's3cr3t-pass');
     assert.strictEqual(vault.reveal(savedCred.id), 's3cr3t-pass', 'Vault encrypt/decrypt roundtrip');
@@ -93,7 +93,7 @@ app.whenReady().then(async () => {
       },
     ]);
     const searchTab = await browserManager.newTab(winId, { foreground: false });
-    await browserManager.navigateTab(winId, searchTab.id, 'surf privacy history test');
+    await browserManager.navigateTab(winId, searchTab.id, 'evori privacy history test');
     await new Promise(r => setTimeout(r, 250));
 
     assert(store.loadHistory().length >= 1, 'Visited URL history written to history.json');
@@ -121,7 +121,7 @@ app.whenReady().then(async () => {
 
     const shared = browserManager.getSharedSnapshot();
     assert.strictEqual(shared.prefs.look, 'dark', 'Dark mode preference persisted');
-    assert((shared.bookmarks[snap.profileId] || []).some(b => b.url.includes('example.com/surf-test')), 'Bookmark recorded');
+    assert((shared.bookmarks[snap.profileId] || []).some(b => b.url.includes('example.com/evori-test')), 'Bookmark recorded');
     assert(shared.spaces.some(s => s.name === 'Work'), 'Space created');
 
     // Shutdown and verify files written to disk

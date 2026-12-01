@@ -1,6 +1,6 @@
-# Surf
+# Evori
 
-Surf is a fast, minimal, Chromium-based desktop browser. It ships today on **Windows 10 and 11**, with **macOS** support in progress. The current app is built with **Electron**, **React**, and **TypeScript**; performance-critical parts will move to a **Rust** core over time.
+Evori is a fast, minimal, Chromium-based desktop browser. It ships today on **Windows 10 and 11**, with **macOS** support in progress. The current app is built with **Electron**, **React**, and **TypeScript**; performance-critical parts will move to a **Rust** core over time.
 
 ## Highlights
 
@@ -19,14 +19,14 @@ Surf is a fast, minimal, Chromium-based desktop browser. It ships today on **Win
 ## Repository Layout
 
 ```
-surf/
+evori/
 ├── apps/
 │   └── desktop/            Electron app (Windows today, macOS next)
 │       ├── build/          Build, dev runner, icon and installer scripts
 │       ├── src/
 │       │   ├── main/       Main process: tabs, sessions, Shield, vault, importer, IPC
 │       │   ├── preload/    Context-isolated bridges for UI and web content
-│       │   ├── renderer/   React browser UI and internal surf:// pages
+│       │   ├── renderer/   React browser UI and internal evori:// pages
 │       │   └── shared/     Types, URL parsing, design tokens, filter rules
 │       └── tests/          Vitest unit tests and Electron E2E smoke test
 ├── docs/
@@ -62,7 +62,7 @@ node tests/e2e-smoke.mjs
 npm run package:win
 ```
 
-Artifacts land in `apps/desktop/release/` (`win-unpacked/Surf.exe`, NSIS installer, portable `.exe`). See [`docs/windows.md`](./docs/windows.md) for details.
+Artifacts land in `apps/desktop/release/` (`win-unpacked/Evori.exe`, NSIS installer, portable `.exe`). See [`docs/windows.md`](./docs/windows.md) for details.
 
 ### macOS
 
@@ -77,8 +77,8 @@ Not packaged yet. Windows-only code is gated on `process.platform` and the dev r
 
 | Platform | Location |
 |---|---|
-| Windows | `%APPDATA%\Surf\` |
-| macOS | `~/Library/Application Support/Surf/` |
+| Windows | `%APPDATA%\Evori\` |
+| macOS | `~/Library/Application Support/Evori/` |
 
 ## License
 

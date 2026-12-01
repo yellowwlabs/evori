@@ -28,7 +28,7 @@ export const FindBar: React.FC<{
 
   const runSearch = (val: string, forward = true, findNext = false) => {
     setNeedle(val);
-    window.surf.findInPage(val, {
+    window.evori.findInPage(val, {
       forward,
       findNext,
       matchCase: findState.matchCase,
@@ -71,7 +71,7 @@ export const FindBar: React.FC<{
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             e.preventDefault();
-            window.surf.stopFindInPage();
+            window.evori.stopFindInPage();
           } else if (e.key === 'Enter') {
             e.preventDefault();
             runSearch(needle, !e.shiftKey, true);
@@ -101,7 +101,7 @@ export const FindBar: React.FC<{
         </span>
       )}
       <button
-        className="surf-door"
+        className="evori-door"
         style={{ width: 24, height: 24 }}
         title="Previous Match (Shift+Enter)"
         onClick={() => runSearch(needle, false, true)}
@@ -109,7 +109,7 @@ export const FindBar: React.FC<{
         <UIIcons.ChevronUp size={13} />
       </button>
       <button
-        className="surf-door"
+        className="evori-door"
         style={{ width: 24, height: 24 }}
         title="Next Match (Enter)"
         onClick={() => runSearch(needle, true, true)}
@@ -118,7 +118,7 @@ export const FindBar: React.FC<{
       </button>
       <div style={{ position: 'relative' }}>
         <button
-          className="surf-door"
+          className="evori-door"
           style={{
             width: 24,
             height: 24,
@@ -146,7 +146,7 @@ export const FindBar: React.FC<{
           >
             <button
               onClick={() => {
-                window.surf.findInPage(needle, { matchCase: !findState.matchCase });
+                window.evori.findInPage(needle, { matchCase: !findState.matchCase });
                 setMenuOpen(false);
               }}
               style={{
@@ -169,7 +169,7 @@ export const FindBar: React.FC<{
             </button>
             <button
               onClick={() => {
-                window.surf.findInPage(needle, { wholeWords: !findState.wholeWords });
+                window.evori.findInPage(needle, { wholeWords: !findState.wholeWords });
                 setMenuOpen(false);
               }}
               style={{
@@ -194,10 +194,10 @@ export const FindBar: React.FC<{
         )}
       </div>
       <button
-        className="surf-door"
+        className="evori-door"
         style={{ width: 24, height: 24 }}
         title="Close Find (Esc)"
-        onClick={() => window.surf.stopFindInPage()}
+        onClick={() => window.evori.stopFindInPage()}
       >
         <UIIcons.Close size={12} />
       </button>

@@ -1,5 +1,5 @@
 // Generates Windows icon.ico (standard 32-bit BGRA DIB for <=128 + PNG for 256), icon.png,
-// and renderer surf-logo.png directly from build/surf-logo-source.jpg.
+// and renderer evori-logo.png directly from build/evori-logo-source.jpg.
 // Extracts ONLY the white rounded keyboard keycap + black "S" onto a 100% transparent RGBA background.
 import { execFileSync } from 'child_process';
 import fs from 'fs';
@@ -8,10 +8,10 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const sourceJpg = path.join(__dirname, 'surf-logo-source.jpg');
+const sourceJpg = path.join(__dirname, 'evori-logo-source.jpg');
 const outIconPng = path.join(__dirname, 'icon.png');
 const outIconIco = path.join(__dirname, 'icon.ico');
-const outUiLogoPng = path.join(rootDir, 'src', 'renderer', 'assets', 'surf-logo.png');
+const outUiLogoPng = path.join(rootDir, 'src', 'renderer', 'assets', 'evori-logo.png');
 
 if (!fs.existsSync(sourceJpg)) {
   throw new Error(`Missing source logo: ${sourceJpg}`);
@@ -267,4 +267,4 @@ const entries = sizes.map((size) => {
 fs.copyFileSync(path.join(tmpDir, 'icon_256.png'), outIconPng);
 fs.writeFileSync(outIconIco, buildIco(entries));
 fs.rmSync(tmpDir, { recursive: true, force: true });
-console.log('Generated standard 32-bit BGRA transparent icon.ico, icon.png, and surf-logo.png');
+console.log('Generated standard 32-bit BGRA transparent icon.ico, icon.png, and evori-logo.png');

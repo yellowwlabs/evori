@@ -26,7 +26,7 @@ export const PasswordsPage: React.FC<{ shared: AppSharedSnapshot }> = ({ shared 
       setRevealed(next);
       return;
     }
-    const secret = await window.surf.revealCredential(id);
+    const secret = await window.evori.revealCredential(id);
     if (secret !== null) setRevealed({ ...revealed, [id]: secret });
   };
 
@@ -61,17 +61,17 @@ export const PasswordsPage: React.FC<{ shared: AppSharedSnapshot }> = ({ shared 
             style={{ flex: 1, height: 32, padding: '0 10px', borderRadius: 8, border: '1px solid var(--hairline)', background: 'var(--hover)', color: 'var(--ink)', fontSize: 12.5 }}
           />
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             onClick={() => setForm({ ...form, password: generatePassword() })}
             title="Generate strong password"
           >
             Generate
           </button>
           <button
-            className="surf-pill-btn primary"
+            className="evori-pill-btn primary"
             onClick={async () => {
               if (!form.host.trim() || !form.username.trim() || !form.password) return;
-              await window.surf.saveCredential(form.host.trim(), form.username.trim(), form.password);
+              await window.evori.saveCredential(form.host.trim(), form.username.trim(), form.password);
               setForm({ host: '', username: '', password: '' });
             }}
           >
@@ -120,20 +120,20 @@ export const PasswordsPage: React.FC<{ shared: AppSharedSnapshot }> = ({ shared 
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <button className="surf-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => void toggleReveal(c.id)}>
+                  <button className="evori-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => void toggleReveal(c.id)}>
                     {revealed[c.id] ? 'Hide' : 'Show'}
                   </button>
                   <button
-                    className="surf-pill-btn"
+                    className="evori-pill-btn"
                     style={{ height: 24, fontSize: 11 }}
                     onClick={async () => {
-                      const secret = revealed[c.id] ?? (await window.surf.revealCredential(c.id));
-                      if (secret) window.surf.copyText(secret);
+                      const secret = revealed[c.id] ?? (await window.evori.revealCredential(c.id));
+                      if (secret) window.evori.copyText(secret);
                     }}
                   >
                     Copy
                   </button>
-                  <button className="surf-door" onClick={() => window.surf.deleteCredential(c.id)}>
+                  <button className="evori-door" onClick={() => window.evori.deleteCredential(c.id)}>
                     <UIIcons.Close size={12} />
                   </button>
                 </div>

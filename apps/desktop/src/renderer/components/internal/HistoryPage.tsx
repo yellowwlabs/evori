@@ -22,13 +22,13 @@ export const HistoryPage: React.FC<{
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           <h1 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>History</h1>
           <div style={{ display: 'flex', gap: 6 }}>
-            <button className="surf-pill-btn" onClick={() => window.surf.clearHistory('hour')}>
+            <button className="evori-pill-btn" onClick={() => window.evori.clearHistory('hour')}>
               Clear Last Hour
             </button>
-            <button className="surf-pill-btn" onClick={() => window.surf.clearHistory('today')}>
+            <button className="evori-pill-btn" onClick={() => window.evori.clearHistory('today')}>
               Clear Today
             </button>
-            <button className="surf-pill-btn" onClick={() => window.surf.clearHistory('all')}>
+            <button className="evori-pill-btn" onClick={() => window.evori.clearHistory('all')}>
               Clear All
             </button>
           </div>
@@ -64,7 +64,7 @@ export const HistoryPage: React.FC<{
             items.slice(0, 200).map((entry) => (
               <div
                 key={entry.id}
-                onClick={() => winState.activeTabId && void window.surf.navigateTab(winState.activeTabId, entry.url)}
+                onClick={() => winState.activeTabId && void window.evori.navigateTab(winState.activeTabId, entry.url)}
                 style={{
                   padding: '10px 14px',
                   borderBottom: '1px solid var(--hairline)',
@@ -97,11 +97,11 @@ export const HistoryPage: React.FC<{
                     {new Date(entry.lastVisited).toLocaleDateString()}
                   </span>
                   <button
-                    className="surf-door"
+                    className="evori-door"
                     title="Remove from history"
                     onClick={(e) => {
                       e.stopPropagation();
-                      window.surf.deleteHistoryEntry(entry.id);
+                      window.evori.deleteHistoryEntry(entry.id);
                     }}
                   >
                     <UIIcons.Close size={12} />

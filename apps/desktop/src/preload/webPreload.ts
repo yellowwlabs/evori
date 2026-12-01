@@ -37,14 +37,14 @@ window.addEventListener(
 );
 
 // Relay Curtain element picker events triggered in the page
-window.addEventListener('__surf_curtain_picked', (ev: Event) => {
+window.addEventListener('__evori_curtain_picked', (ev: Event) => {
   const detail = (ev as CustomEvent).detail;
   if (detail && typeof detail.selector === 'string') {
     ipcRenderer.send('web:curtain-picked', detail);
   }
 });
 
-window.addEventListener('__surf_curtain_cancel', () => {
+window.addEventListener('__evori_curtain_cancel', () => {
   ipcRenderer.send('web:curtain-cancel');
 });
 

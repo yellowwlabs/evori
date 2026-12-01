@@ -1,4 +1,4 @@
-# Secret scanning configuration for Surf: gitleaks default rules plus API key patterns.
+# Secret scanning configuration for Evori: gitleaks default rules plus API key patterns.
 
 [extend]
 useDefault = true

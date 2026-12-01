@@ -45,13 +45,13 @@ export const TabSwitcher: React.FC<TabSwitcherProps> = ({
         const k = e.key.toLowerCase();
         if (k === 'w') {
           e.preventDefault();
-          window.surf.closeTab(selectedId);
+          window.evori.closeTab(selectedId);
         } else if (k === 'r') {
           e.preventDefault();
-          window.surf.reloadTab(selectedId);
+          window.evori.reloadTab(selectedId);
         } else if (k === 'm') {
           e.preventDefault();
-          window.surf.toggleMuteTab(selectedId);
+          window.evori.toggleMuteTab(selectedId);
         }
       }
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {

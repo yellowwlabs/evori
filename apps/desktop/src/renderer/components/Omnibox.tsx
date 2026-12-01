@@ -56,7 +56,7 @@ export const Omnibox: React.FC<OmniboxProps> = ({
     }
     const timer = setTimeout(async () => {
       try {
-        const res = await window.surf.getSuggestions(q, winState.activeTabId || undefined);
+        const res = await window.evori.getSuggestions(q, winState.activeTabId || undefined);
         setOffers(res);
         setPicked(res.length > 0 ? 0 : -1);
       } catch {
@@ -88,23 +88,23 @@ export const Omnibox: React.FC<OmniboxProps> = ({
         return;
       }
       const targetUrl = siteChip.template.replace('%s', encodeURIComponent(q));
-      await window.surf.navigateTab(winState.activeTabId, targetUrl);
+      await window.evori.navigateTab(winState.activeTabId, targetUrl);
       onDismiss();
       return;
     }
 
     if (overrideTarget) {
       if (overrideTarget.kind === 'command' && overrideTarget.commandId) {
-        window.surf.executeCommand(overrideTarget.commandId);
+        window.evori.executeCommand(overrideTarget.commandId);
         onDismiss();
         return;
       }
       if (overrideTarget.kind === 'open' && overrideTarget.tabId) {
-        window.surf.selectTab(overrideTarget.tabId);
+        window.evori.selectTab(overrideTarget.tabId);
         onDismiss();
         return;
       }
-      await window.surf.navigateTab(winState.activeTabId, overrideTarget.url);
+      await window.evori.navigateTab(winState.activeTabId, overrideTarget.url);
       onDismiss();
       return;
     }
@@ -119,7 +119,7 @@ export const Omnibox: React.FC<OmniboxProps> = ({
       const sel = offers[picked];
       // If user typed a literal URL, go straight to it unless they navigated list explicitly
       if (resolveUrlFromInput(raw) && picked === 0 && sel.kind !== 'command') {
-        await window.surf.navigateTab(winState.activeTabId, raw);
+        await window.evori.navigateTab(winState.activeTabId, raw);
         onDismiss();
         return;
       }
@@ -127,7 +127,7 @@ export const Omnibox: React.FC<OmniboxProps> = ({
       return;
     }
 
-    await window.surf.navigateTab(winState.activeTabId, raw);
+    await window.evori.navigateTab(winState.activeTabId, raw);
     onDismiss();
   };
 
@@ -289,7 +289,7 @@ export const Omnibox: React.FC<OmniboxProps> = ({
           />
           {typed && (
             <button
-              className="surf-door"
+              className="evori-door"
               style={{ width: 22, height: 22 }}
               onClick={() => {
                 setTyped('');
@@ -412,9 +412,9 @@ export const Omnibox: React.FC<OmniboxProps> = ({
                   <button
                     key={b.id}
                     onClick={() =>
-                      b.url && winState.activeTabId && void window.surf.navigateTab(winState.activeTabId, b.url)
+                      b.url && winState.activeTabId && void window.evori.navigateTab(winState.activeTabId, b.url)
                     }
-                    className="surf-press"
+                    className="evori-press"
                     style={{
                       height: 44,
                       padding: '0 12px',
@@ -456,7 +456,7 @@ export const Omnibox: React.FC<OmniboxProps> = ({
                     <button
                       key={h.id}
                       onClick={() =>
-                        winState.activeTabId && void window.surf.navigateTab(winState.activeTabId, h.url)
+                        winState.activeTabId && void window.evori.navigateTab(winState.activeTabId, h.url)
                       }
                       style={{
                         height: 30,

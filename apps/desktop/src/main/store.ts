@@ -139,11 +139,11 @@ export function defaultPreferences(): Preferences {
   };
 }
 
-class SurfStore {
+class EvoriStore {
   private baseDir: string | null = null;
 
   get world(): string | null {
-    const env = process.env.SURF_PROBE;
+    const env = process.env.EVORI_PROBE;
     if (!env) return null;
     const clean = env.toLowerCase().replace(/[^a-z0-9-]/g, '');
     return !clean || clean === '1' || clean === 'test' ? 'test' : clean;
@@ -366,4 +366,4 @@ class SurfStore {
   }
 }
 
-export const store = new SurfStore();
+export const store = new EvoriStore();

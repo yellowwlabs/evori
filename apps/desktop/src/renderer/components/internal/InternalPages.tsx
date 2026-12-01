@@ -20,7 +20,7 @@ export const ArchivePage: React.FC<{ shared: AppSharedSnapshot }> = ({ shared })
       <div style={{ maxWidth: 680, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h1 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>Archived Tabs</h1>
-          <button className="surf-pill-btn" onClick={() => window.surf.clearArchive()}>
+          <button className="evori-pill-btn" onClick={() => window.evori.clearArchive()}>
             Clear Archive
           </button>
         </div>
@@ -48,7 +48,7 @@ export const ArchivePage: React.FC<{ shared: AppSharedSnapshot }> = ({ shared })
             list.map((a) => (
               <div
                 key={a.id}
-                onClick={() => window.surf.restoreArchivedTab(a.id)}
+                onClick={() => window.evori.restoreArchivedTab(a.id)}
                 style={{
                   padding: '10px 14px',
                   borderBottom: '1px solid var(--hairline)',
@@ -83,7 +83,7 @@ export const ImportPage: React.FC = () => {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    void window.surf.detectBrowsers().then((b) => setBrowsers(b || []));
+    void window.evori.detectBrowsers().then((b) => setBrowsers(b || []));
   }, []);
 
   return (
@@ -115,13 +115,13 @@ export const ImportPage: React.FC = () => {
                 </div>
               </div>
               <button
-                className="surf-pill-btn primary"
+                className="evori-pill-btn primary"
                 disabled={busy}
                 onClick={async () => {
                   const p = b.profiles[0];
                   if (!p) return;
                   setBusy(true);
-                  const res = await window.surf.runImport({
+                  const res = await window.evori.runImport({
                     sourceId: b.id,
                     profilePath: p.path,
                     rootPath: b.rootPath,
@@ -155,9 +155,9 @@ export const ImportPage: React.FC = () => {
               <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>Import from exported browser files</div>
             </div>
             <button
-              className="surf-pill-btn"
+              className="evori-pill-btn"
               onClick={async () => {
-                const res = await window.surf.importFile();
+                const res = await window.evori.importFile();
                 if (res) {
                   setStatus(
                     `Imported ${res.bookmarksCount} bookmarks and ${res.passwordsCount} passwords from file.`
