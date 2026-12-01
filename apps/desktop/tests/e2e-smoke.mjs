@@ -1,5 +1,6 @@
 // End-to-end smoke & persistence test for Surf Electron main process & renderer
 import { spawn } from 'child_process';
+import electronPath from 'electron';
 import fs from 'fs';
 import http from 'http';
 import os from 'os';
@@ -8,7 +9,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const electronExe = path.join(rootDir, 'node_modules', 'electron', 'dist', 'electron.exe');
+const electronExe = electronPath;
 
 // Spin up a real local HTTP server to verify actual Chromium page loading, title, history, Shield, etc.
 const server = http.createServer((req, res) => {
