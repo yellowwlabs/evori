@@ -9,24 +9,24 @@ Thanks for taking an interest in contributing to **Surf**, a Windows 10/11 deskt
 
 ## Repository Layout
 
-- [`windows/src/main/`](./windows/src/main): Electron main process, `WebContentsView` lifecycle (`browserManager.ts`), persistence (`store.ts`, `vault.ts`), Shield blocker, importer, extensions loader, and IPC handlers.
-- [`windows/src/preload/`](./windows/src/preload): Context-isolated preload bridges (`chromePreload.ts`, `webPreload.ts`).
-- [`windows/src/renderer/`](./windows/src/renderer): React + TypeScript browser UI, internal pages (`surf://settings`, `surf://history`, `surf://bookmarks`, `surf://downloads`, `surf://passwords`), and CSS design tokens.
-- [`windows/src/shared/`](./windows/src/shared): Shared TypeScript types, URL/omnibox parsing, design metrics, Shield filter rules, and settings search index.
-- [`windows/build/`](./windows/build): Build, icon generation, dev runner, and NSIS installer scripts.
-- [`windows/tests/`](./windows/tests): Unit tests (Vitest) and headless Electron E2E smoke tests.
+- [`apps/desktop/src/main/`](./apps/desktop/src/main): Electron main process, `WebContentsView` lifecycle (`browserManager.ts`), persistence (`store.ts`, `vault.ts`), Shield blocker, importer, extensions loader, and IPC handlers.
+- [`apps/desktop/src/preload/`](./apps/desktop/src/preload): Context-isolated preload bridges (`chromePreload.ts`, `webPreload.ts`).
+- [`apps/desktop/src/renderer/`](./apps/desktop/src/renderer): React + TypeScript browser UI, internal pages (`surf://settings`, `surf://history`, `surf://bookmarks`, `surf://downloads`, `surf://passwords`), and CSS design tokens.
+- [`apps/desktop/src/shared/`](./apps/desktop/src/shared): Shared TypeScript types, URL/omnibox parsing, design metrics, Shield filter rules, and settings search index.
+- [`apps/desktop/build/`](./apps/desktop/build): Build, icon generation, dev runner, and NSIS installer scripts.
+- [`apps/desktop/tests/`](./apps/desktop/tests): Unit tests (Vitest) and headless Electron E2E smoke tests.
 
 ## Development Workflow
 
 ```powershell
-cd windows
+cd apps/desktop
 npm install
 npm run dev
 ```
 
 ## Verification Checklist Before Opening a PR
 
-Run all checks inside `windows/`:
+Run all checks inside `apps/desktop/`:
 
 ```powershell
 npm run typecheck
