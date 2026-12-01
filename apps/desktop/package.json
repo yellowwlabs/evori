@@ -1,9 +1,9 @@
 {
-  "name": "surf-browser",
+  "name": "evori-browser",
   "version": "1.0.0",
-  "description": "Surf — A small, fast, quiet web browser for Windows, adapted from Search.",
+  "description": "Evori — A small, fast, quiet web browser for Windows, adapted from Search.",
   "main": "dist-electron/main/index.js",
-  "author": "Surf Contributors",
+  "author": "Evori Contributors",
   "license": "MIT",
   "scripts": {
     "dev": "node build/dev.mjs",
@@ -34,9 +34,9 @@
     "vitest": "^3.0.5"
   },
   "build": {
-    "appId": "com.surfbrowser.app",
-    "productName": "Surf",
-    "copyright": "Copyright © 2026 Surf",
+    "appId": "com.evori.app",
+    "productName": "Evori",
+    "copyright": "Copyright © 2026 Evori",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -77,8 +77,8 @@
         }
       ],
       "icon": "build/icon.ico",
-      "executableName": "Surf",
-      "artifactName": "Surf-Setup-${version}-${arch}.${ext}"
+      "executableName": "Evori",
+      "artifactName": "Evori-Setup-${version}-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -86,17 +86,17 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Surf",
+      "shortcutName": "Evori",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico"
     },
     "protocols": [
       {
-        "name": "Surf URL",
+        "name": "Evori URL",
         "schemes": [
           "http",
           "https",
-          "surf"
+          "evori"
         ]
       }
     ]
