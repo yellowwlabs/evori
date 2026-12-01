@@ -1,6 +1,6 @@
-# Surf — Windows 10 & Windows 11 Browser
+# Evori — Windows 10 & Windows 11 Browser
 
-**Surf** is a desktop browser for **Windows 10 and Windows 11** built with **Electron (Chromium + `WebContentsView`)**, **React**, and **TypeScript**, featuring a quiet page-first interface, vertical sidebar and top tab strip modes, Spaces, Profiles, Split View, built-in Shield ad/tracker blocker, Curtain element hider, Reading Mode, Dusk dark pages, Floating Video PiP, DPAPI-encrypted Passwords Vault, and Chrome Extension support.
+**Evori** is a desktop browser for **Windows 10 and Windows 11** built with **Electron (Chromium + `WebContentsView`)**, **React**, and **TypeScript**, featuring a quiet page-first interface, vertical sidebar and top tab strip modes, Spaces, Profiles, Split View, built-in Shield ad/tracker blocker, Curtain element hider, Reading Mode, Dusk dark pages, Floating Video PiP, DPAPI-encrypted Passwords Vault, and Chrome Extension support.
 
 ---
 
@@ -20,12 +20,12 @@
 | Password Vault | Windows DPAPI encryption via Electron `safeStorage` (`vault.json`) |
 | Data Importer | Native importer for Chrome, Microsoft Edge, Brave, Vivaldi, Opera, Firefox, HTML/CSV |
 | Extensions | Chromium `session.extensions.loadExtension` + pure-Node CRX3 Web Store unpacker |
-| User Data Directory | `%APPDATA%\Surf\` (`preferences.json`, `session.json`, `history.json`, `bookmarks.json`, etc.) |
+| User Data Directory | `%APPDATA%\Evori\` (`preferences.json`, `session.json`, `history.json`, `bookmarks.json`, etc.) |
 
 ### Security Model
 - **Strict isolation**: Browser UI renderer runs with `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, communicating over a validated `chromePreload.ts` bridge.
 - **Untrusted web tabs**: Remote websites run in isolated Chromium partitions with a minimal `webPreload.ts` that never exposes Node.js or privileged browser APIs.
-- **Private Tabs (`Ctrl+Shift+N`)**: Use ephemeral non-persistent in-memory sessions (`surf-private-*`) and never write to history, disk cookies, or password vault.
+- **Private Tabs (`Ctrl+Shift+N`)**: Use ephemeral non-persistent in-memory sessions (`evori-private-*`) and never write to history, disk cookies, or password vault.
 
 ---
 
@@ -71,9 +71,9 @@ npm run package:win
 ```
 
 Outputs are generated in `apps/desktop/release/`:
-- `Surf-Setup-1.0.0-x64.exe` (NSIS Windows Installer with Start Menu & Desktop shortcuts and `http`/`https`/`surf` protocol registration)
-- `Surf-1.0.0-x64.exe` (Portable standalone executable)
-- `win-unpacked/Surf.exe` (Unpacked executable directory)
+- `Evori-Setup-1.0.0-x64.exe` (NSIS Windows Installer with Start Menu & Desktop shortcuts and `http`/`https`/`evori` protocol registration)
+- `Evori-1.0.0-x64.exe` (Portable standalone executable)
+- `win-unpacked/Evori.exe` (Unpacked executable directory)
 
 ---
 
