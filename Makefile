@@ -3,10 +3,12 @@ IOS_PROJECT := mobile/ios/Evori.xcodeproj
 IOS_BUILD := mobile/ios/.build
 IOS_APP := $(IOS_BUILD)/Build/Products/Debug-iphonesimulator/Evori.app
 IOS_XCODEBUILD := xcodebuild -project $(IOS_PROJECT) -scheme Evori -derivedDataPath $(IOS_BUILD) -quiet
+GRADLE := cd mobile/android && ./gradlew -q
 
 .DEFAULT_GOAL := help
 .PHONY: help setup macos macos-build macos-test windows windows-build windows-test \
-	ios ios-project ios-build ios-test ios-xcode kit-test build test clean
+	ios ios-project ios-build ios-test ios-xcode android android-build android-test \
+	kit-test build test clean
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -49,12 +51,22 @@ ios-test: kit-test ios-build ## Test the iOS app
 ios-xcode: ios-project ## Open the iOS project in Xcode
 	open $(IOS_PROJECT)
 
+android: ## Run the Android app on a connected device or emulator
+	$(GRADLE) installDebug
+	adb shell am start -n com.evori.android/.MainActivity
+
+android-build: ## Build the Android app (release APK)
+	$(GRADLE) assembleRelease
+
+android-test: ## Test the Android app
+	$(GRADLE) testDebugUnitTest
+
 kit-test: ## Test the shared EvoriKit package
 	swift test --package-path packages/EvoriKit
 
-build: macos-build windows-build ios-build ## Build every app
+build: macos-build windows-build ios-build android-build ## Build every app
 
-test: kit-test windows-test ios-build ## Test every app
+test: kit-test windows-test ios-build android-test ## Test every app
 
 clean: ## Remove build output
-	rm -rf apps/macos/.build packages/EvoriKit/.build $(IOS_BUILD) $(IOS_PROJECT) target
+	rm -rf apps/macos/.build packages/EvoriKit/.build $(IOS_BUILD) $(IOS_PROJECT) target mobile/android/build mobile/android/.gradle
