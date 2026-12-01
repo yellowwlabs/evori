@@ -13,7 +13,7 @@ export const NewSpaceModal: React.FC<{
   const [sharesSignIns, setSharesSignIns] = useState(false);
 
   const submit = async () => {
-    await window.surf.createSpace({
+    await window.evori.createSpace({
       name: name.trim() || 'Work',
       colorIndex,
       icon,
@@ -100,7 +100,7 @@ export const NewSpaceModal: React.FC<{
                 key={ic.id}
                 onClick={() => setIcon(ic.id)}
                 title={ic.label}
-                className="surf-door"
+                className="evori-door"
                 style={{
                   width: 28,
                   height: 28,
@@ -116,17 +116,17 @@ export const NewSpaceModal: React.FC<{
         <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12.5 }}>
           <span>Separate cookies & sign-ins</span>
           <button
-            className={`surf-switch ${!sharesSignIns ? 'on' : ''}`}
+            className={`evori-switch ${!sharesSignIns ? 'on' : ''}`}
             onClick={() => setSharesSignIns((s) => !s)}
           >
-            <span className="surf-switch-knob" />
+            <span className="evori-switch-knob" />
           </button>
         </label>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 4 }}>
-          <button className="surf-pill-btn" onClick={onClose}>
+          <button className="evori-pill-btn" onClick={onClose}>
             Cancel
           </button>
-          <button className="surf-pill-btn primary" onClick={() => void submit()}>
+          <button className="evori-pill-btn primary" onClick={() => void submit()}>
             Create Space
           </button>
         </div>
@@ -171,16 +171,16 @@ export const DownloadsPopover: React.FC<{
         <span style={{ fontSize: 13, fontWeight: 600 }}>Downloads</span>
         <div style={{ display: 'flex', gap: 6 }}>
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             style={{ height: 24, fontSize: 11 }}
             onClick={() => {
-              window.surf.executeCommand('history.downloads');
+              window.evori.executeCommand('history.downloads');
               onClose();
             }}
           >
             Open Tab
           </button>
-          <button className="surf-door" style={{ width: 24, height: 24 }} onClick={onClose}>
+          <button className="evori-door" style={{ width: 24, height: 24 }} onClick={onClose}>
             <UIIcons.Close size={12} />
           </button>
         </div>
@@ -214,9 +214,9 @@ export const DownloadsPopover: React.FC<{
               </div>
               {d.state === 'completed' && (
                 <button
-                  className="surf-pill-btn"
+                  className="evori-pill-btn"
                   style={{ height: 22, fontSize: 11 }}
-                  onClick={() => window.surf.revealDownload(d.id)}
+                  onClick={() => window.evori.revealDownload(d.id)}
                 >
                   Show
                 </button>
@@ -255,13 +255,13 @@ export const SavePasswordBanner: React.FC<{
       <div style={{ fontSize: 13, fontWeight: 600 }}>Save password for {offer.host}?</div>
       <div style={{ fontSize: 12, color: 'var(--muted)' }}>Account: {offer.username}</div>
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 4 }}>
-        <button className="surf-pill-btn" onClick={onDismiss}>
+        <button className="evori-pill-btn" onClick={onDismiss}>
           Not now
         </button>
         <button
-          className="surf-pill-btn primary"
+          className="evori-pill-btn primary"
           onClick={async () => {
-            await window.surf.saveCredential(offer.host, offer.username, offer.password);
+            await window.evori.saveCredential(offer.host, offer.username, offer.password);
             onDismiss();
           }}
         >

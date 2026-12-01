@@ -24,7 +24,7 @@ export const BookmarksPage: React.FC<{
         <div
           onClick={() => {
             if (node.url && winState.activeTabId) {
-              void window.surf.navigateTab(winState.activeTabId, node.url);
+              void window.evori.navigateTab(winState.activeTabId, node.url);
             }
           }}
           style={{
@@ -50,11 +50,11 @@ export const BookmarksPage: React.FC<{
             )}
           </div>
           <button
-            className="surf-door"
+            className="evori-door"
             title="Delete Bookmark"
             onClick={(e) => {
               e.stopPropagation();
-              window.surf.deleteBookmark(node.id);
+              window.evori.deleteBookmark(node.id);
             }}
           >
             <UIIcons.Close size={12} />
@@ -71,10 +71,10 @@ export const BookmarksPage: React.FC<{
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h1 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>Bookmarks</h1>
           <div style={{ display: 'flex', gap: 6 }}>
-            <button className="surf-pill-btn" onClick={() => void window.surf.importFile()}>
+            <button className="evori-pill-btn" onClick={() => void window.evori.importFile()}>
               Import HTML…
             </button>
-            <button className="surf-pill-btn" onClick={() => void window.surf.exportBookmarks()}>
+            <button className="evori-pill-btn" onClick={() => void window.evori.exportBookmarks()}>
               Export HTML…
             </button>
           </div>
@@ -94,10 +94,10 @@ export const BookmarksPage: React.FC<{
             style={{ flex: 2, height: 32, padding: '0 10px', borderRadius: 8, border: '1px solid var(--hairline)', background: 'var(--hover)', color: 'var(--ink)', fontSize: 12.5 }}
           />
           <button
-            className="surf-pill-btn primary"
+            className="evori-pill-btn primary"
             onClick={() => {
               if (!url.trim()) return;
-              window.surf.addBookmark({
+              window.evori.addBookmark({
                 title: title.trim() || url.trim(),
                 url: url.trim().includes('://') ? url.trim() : `https://${url.trim()}`,
               });
@@ -123,10 +123,10 @@ export const BookmarksPage: React.FC<{
             style={{ flex: 1, height: 32, padding: '0 10px', borderRadius: 8, border: '1px solid var(--hairline)', background: 'var(--hover)', color: 'var(--ink)', fontSize: 12.5 }}
           />
           <button
-            className="surf-pill-btn"
+            className="evori-pill-btn"
             onClick={() => {
               if (!folderName.trim()) return;
-              window.surf.addBookmark({ title: folderName.trim(), children: [] });
+              window.evori.addBookmark({ title: folderName.trim(), children: [] });
               setFolderName('');
             }}
           >

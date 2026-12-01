@@ -53,26 +53,26 @@ export const TabBar: React.FC<TabBarProps> = ({
       {prefs.navigationLeft && prefs.showNavigationButtons && (
         <div className="no-drag" style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <button
-            className="surf-door"
+            className="evori-door"
             disabled={!activeTab?.canGoBack}
             title="Back (Alt+Left)"
-            onClick={() => activeTab && window.surf.goBack(activeTab.id)}
+            onClick={() => activeTab && window.evori.goBack(activeTab.id)}
           >
             <UIIcons.ArrowLeft size={14} />
           </button>
           <button
-            className="surf-door"
+            className="evori-door"
             disabled={!activeTab?.canGoForward}
             title="Forward (Alt+Right)"
-            onClick={() => activeTab && window.surf.goForward(activeTab.id)}
+            onClick={() => activeTab && window.evori.goForward(activeTab.id)}
           >
             <UIIcons.ArrowRight size={14} />
           </button>
           <button
-            className="surf-door"
+            className="evori-door"
             disabled={!activeTab || activeTab.isBlank}
             title="Reload (Ctrl+R)"
-            onClick={() => activeTab && window.surf.reloadTab(activeTab.id)}
+            onClick={() => activeTab && window.evori.reloadTab(activeTab.id)}
           >
             <UIIcons.Reload size={13} />
           </button>
@@ -82,7 +82,7 @@ export const TabBar: React.FC<TabBarProps> = ({
       {/* Space dot */}
       {prefs.usesSpaces && activeSpace && (
         <button
-          className="surf-door no-drag"
+          className="evori-door no-drag"
           title={`Space: ${activeSpace.name}`}
           style={{
             color:
@@ -91,7 +91,7 @@ export const TabBar: React.FC<TabBarProps> = ({
           onClick={() => {
             const idx = profileSpaces.findIndex((s) => s.id === activeSpace.id);
             const next = profileSpaces[(idx + 1) % profileSpaces.length];
-            if (next) window.surf.selectSpace(next.id);
+            if (next) window.evori.selectSpace(next.id);
           }}
         >
           <SpaceIconGlyph name={activeSpace.icon} size={13} />
@@ -133,7 +133,7 @@ export const TabBar: React.FC<TabBarProps> = ({
           return (
             <button
               key={tab.id}
-              onClick={() => window.surf.selectTab(tab.id)}
+              onClick={() => window.evori.selectTab(tab.id)}
               onContextMenu={(e) => {
                 e.preventDefault();
                 onOpenTabContextMenu(tab, e.clientX, e.clientY);
@@ -185,11 +185,11 @@ export const TabBar: React.FC<TabBarProps> = ({
                 const src = draggedId || e.dataTransfer.getData('text/plain');
                 if (src && src !== tab.id) {
                   const idx = winState.tabs.findIndex((t) => t.id === tab.id);
-                  if (idx !== -1) window.surf.reorderTab(src, idx);
+                  if (idx !== -1) window.evori.reorderTab(src, idx);
                 }
                 setDraggedId(null);
               }}
-              onClick={() => window.surf.selectTab(tab.id)}
+              onClick={() => window.evori.selectTab(tab.id)}
               onContextMenu={(e) => {
                 e.preventDefault();
                 onOpenTabContextMenu(tab, e.clientX, e.clientY);
@@ -232,12 +232,12 @@ export const TabBar: React.FC<TabBarProps> = ({
               </span>
               {(isHovered || isActive) && (
                 <button
-                  className="surf-door"
+                  className="evori-door"
                   style={{ width: 18, height: 18 }}
                   title="Close Tab"
                   onClick={(e) => {
                     e.stopPropagation();
-                    window.surf.closeTab(tab.id);
+                    window.evori.closeTab(tab.id);
                   }}
                 >
                   <UIIcons.Close size={11} />
@@ -248,10 +248,10 @@ export const TabBar: React.FC<TabBarProps> = ({
         })}
 
         <button
-          className="surf-door"
+          className="evori-door"
           style={{ width: Metrics.plusWidth, height: 28 }}
           title="New Tab (Ctrl+T)"
-          onClick={() => window.surf.newTab({ foreground: true })}
+          onClick={() => window.evori.newTab({ foreground: true })}
         >
           <UIIcons.Plus size={14} />
         </button>
@@ -265,9 +265,9 @@ export const TabBar: React.FC<TabBarProps> = ({
           .map((ext) => (
             <button
               key={ext.id}
-              className="surf-door"
+              className="evori-door"
               title={ext.name}
-              onClick={() => window.surf.openExtensionPopup(ext.id)}
+              onClick={() => window.evori.openExtensionPopup(ext.id)}
             >
               {ext.iconUrl ? (
                 <img src={ext.iconUrl} alt="" width={14} height={14} style={{ borderRadius: 3 }} />
@@ -277,24 +277,24 @@ export const TabBar: React.FC<TabBarProps> = ({
             </button>
           ))}
         <button
-          className="surf-door"
+          className="evori-door"
           title="Downloads (Ctrl+Shift+J)"
           onClick={() => {
             if (prefs.openDownloads === 'panel') {
-              window.surf.openSidePanel({ kind: 'downloads', title: 'Downloads' });
+              window.evori.openSidePanel({ kind: 'downloads', title: 'Downloads' });
             } else if (prefs.openDownloads === 'popover') {
               onOpenDownloadsPopover();
             } else {
-              window.surf.executeCommand('history.downloads');
+              window.evori.executeCommand('history.downloads');
             }
           }}
         >
           <UIIcons.Downloads size={14} />
         </button>
         <button
-          className="surf-door"
+          className="evori-door"
           title="Settings (Ctrl+,)"
-          onClick={() => window.surf.executeCommand('app.settings')}
+          onClick={() => window.evori.executeCommand('app.settings')}
         >
           <UIIcons.Settings size={14} />
         </button>

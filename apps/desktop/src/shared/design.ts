@@ -1,4 +1,4 @@
-// Surf design system tokens and layout metrics
+// Evori design system tokens and layout metrics
 
 export const Metrics = {
   stripHeight: 52,

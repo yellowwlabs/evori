@@ -1,6 +1,6 @@
 import { InternalPage, InternalPageKind, SearchEngineId, SiteKeyword } from './types';
 
-export const INTERNAL_SCHEME = 'surf';
+export const INTERNAL_SCHEME = 'evori';
 
 export const INTERNAL_PAGES: Record<
   InternalPageKind,
@@ -19,7 +19,7 @@ export const INTERNAL_PAGES: Record<
 export function parseInternalUrl(raw: string): InternalPage | null {
   try {
     const trimmed = raw.trim();
-    const match = /^(surf|search):\/\/([a-z0-9-]+)(?:\/(.*))?$/i.exec(trimmed);
+    const match = /^(evori|search):\/\/([a-z0-9-]+)(?:\/(.*))?$/i.exec(trimmed);
     if (!match) return null;
     const host = match[2].toLowerCase() as InternalPageKind;
     if (!(host in INTERNAL_PAGES)) return null;
@@ -35,7 +35,7 @@ export function formatInternalUrl(page: InternalPage): string {
   return page.detail ? `${base}/${encodeURIComponent(page.detail)}` : base;
 }
 
-const OUR_SCHEMES = new Set(['http', 'https', 'file', 'about', 'data', 'surf', 'search']);
+const OUR_SCHEMES = new Set(['http', 'https', 'file', 'about', 'data', 'evori', 'search']);
 
 export function isLanHost(host: string): boolean {
   const lower = host.toLowerCase();

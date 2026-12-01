@@ -226,16 +226,16 @@ class BrowserManager {
   private getSessionFor(profileId: string, spaceId: string, shy: boolean, tabId?: string): Electron.Session {
     let partition: string;
     if (shy) {
-      partition = `surf-private-${tabId || crypto.randomUUID()}`;
+      partition = `evori-private-${tabId || crypto.randomUUID()}`;
     } else {
       const space = this.spaces.find((s) => s.id === spaceId);
       if (space && !space.sharesSignIns) {
-        partition = `persist:surf-space-${space.id}`;
+        partition = `persist:evori-space-${space.id}`;
       } else {
         partition =
           profileId === PERSONAL_PROFILE_ID
-            ? 'persist:surf-profile-personal'
-            : `persist:surf-profile-${profileId}`;
+            ? 'persist:evori-profile-personal'
+            : `persist:evori-profile-${profileId}`;
       }
     }
 
@@ -353,9 +353,9 @@ class BrowserManager {
       if (resolvedIcoPath) {
         win.setIcon(resolvedIcoPath);
         win.setAppDetails({
-          appId: 'com.surfbrowser.app',
+          appId: 'com.evori.app',
           appIconPath: resolvedIcoPath,
-          relaunchDisplayName: 'Surf',
+          relaunchDisplayName: 'Evori',
         });
       } else if (appIcon && !appIcon.isEmpty()) {
         win.setIcon(appIcon);
@@ -433,7 +433,7 @@ class BrowserManager {
     this.windows.set(win.id, mw);
 
     win.once('ready-to-show', () => {
-      if (!process.env.SURF_HEADLESS) {
+      if (!process.env.EVORI_HEADLESS) {
         win.show();
       }
     });
@@ -596,7 +596,7 @@ class BrowserManager {
     if (!mw || mw.win.isDestroyed()) return;
     const snap = this.getWindowSnapshot(winId);
     if (snap) {
-      mw.win.webContents.send('surf:window-state', snap);
+      mw.win.webContents.send('evori:window-state', snap);
     }
   }
 
@@ -610,14 +610,14 @@ class BrowserManager {
     const snap = this.getSharedSnapshot();
     for (const mw of this.windows.values()) {
       if (!mw.win.isDestroyed()) {
-        mw.win.webContents.send('surf:shared-state', snap);
+        mw.win.webContents.send('evori:shared-state', snap);
       }
     }
   }
 
   private sendUiAction(mw: ManagedWindow, type: string, payload?: unknown) {
     if (!mw.win.isDestroyed()) {
-      mw.win.webContents.send('surf:ui-action', { type, payload });
+      mw.win.webContents.send('evori:ui-action', { type, payload });
     }
   }
 
@@ -1034,7 +1034,7 @@ class BrowserManager {
       };
       this.broadcastWindow(mw.id);
       if (mw.findWin && !mw.findWin.isDestroyed()) {
-        mw.findWin.webContents.send('surf:find-result', mw.findState);
+        mw.findWin.webContents.send('evori:find-result', mw.findState);
       }
     });
 
@@ -1194,7 +1194,7 @@ class BrowserManager {
     const popup = new BrowserWindow({
       width: 560,
       height: 680,
-      title: 'Surf',
+      title: 'Evori',
       autoHideMenuBar: true,
       webPreferences: {
         session: this.getSessionFor(mw.profileId, mw.spaceId, false),
@@ -1413,7 +1413,7 @@ class BrowserManager {
   openInternalPage(winId: number, kind: InternalPageKind, detail?: string) {
     const mw = this.windows.get(winId);
     if (!mw) return;
-    const url = detail ? `surf://${kind}/${encodeURIComponent(detail)}` : `surf://${kind}`;
+    const url = detail ? `evori://${kind}/${encodeURIComponent(detail)}` : `evori://${kind}`;
     const existing = mw.tabs.find(
       (t) => t.spaceId === mw.spaceId && t.internalPage?.kind === kind
     );
@@ -1479,7 +1479,7 @@ class BrowserManager {
     if (internal) {
       tab.isBlank = false;
       tab.internalPage = internal;
-      tab.url = `surf://${internal.kind}${internal.detail ? '/' + encodeURIComponent(internal.detail) : ''}`;
+      tab.url = `evori://${internal.kind}${internal.detail ? '/' + encodeURIComponent(internal.detail) : ''}`;
       tab.title = prettyHost(tab.url);
       tab.securityState = 'internal';
       const oldView = mw.views.get(tab.id);
@@ -1849,7 +1849,7 @@ class BrowserManager {
     const mw = this.windows.get(winId);
     if (!mw) return;
     const res = await dialog.showOpenDialog(mw.win, {
-      title: 'Open File in Surf',
+      title: 'Open File in Evori',
       filters: [
         { name: 'Web & Media Files', extensions: ['html', 'htm', 'pdf', 'svg', 'png', 'jpg', 'jpeg', 'webp', 'txt', 'md'] },
         { name: 'All Files', extensions: ['*'] },
@@ -2180,7 +2180,7 @@ class BrowserManager {
       minWidth: 240,
       minHeight: 150,
       alwaysOnTop: true,
-      title: tab.title || 'Floating Video — Surf',
+      title: tab.title || 'Floating Video — Evori',
       autoHideMenuBar: true,
       backgroundColor: '#000000',
       webPreferences: {
@@ -2378,7 +2378,7 @@ class BrowserManager {
           id: `cmd-${exactCmd.id}`,
           kind: 'command',
           key: exactCmd.title,
-          title: 'Surf command',
+          title: 'Evori command',
           url: '',
           commandId: exactCmd.id,
           shortcut: exactCmd.shortcut,
@@ -2510,7 +2510,7 @@ class BrowserManager {
           id: `cmd-near-${cmd.id}`,
           kind: 'command',
           key: cmd.title,
-          title: 'Surf command',
+          title: 'Evori command',
           url: '',
           commandId: cmd.id,
           shortcut: cmd.shortcut,
@@ -2898,7 +2898,7 @@ class BrowserManager {
     const list = this.bookmarksByProfile.get(profileId) || [];
     const res = await dialog.showSaveDialog({
       title: 'Export Bookmarks',
-      defaultPath: 'Surf-Bookmarks.html',
+      defaultPath: 'Evori-Bookmarks.html',
       filters: [{ name: 'Bookmarks HTML', extensions: ['html'] }],
     });
     if (res.canceled || !res.filePath) return false;
@@ -3149,7 +3149,7 @@ class BrowserManager {
   setAsDefaultBrowser(): boolean {
     const okHttp = app.setAsDefaultProtocolClient('http');
     const okHttps = app.setAsDefaultProtocolClient('https');
-    app.setAsDefaultProtocolClient('surf');
+    app.setAsDefaultProtocolClient('evori');
     // Also open Windows Default Apps settings so the user can confirm on Win 10/11
     if (process.platform === 'win32') {
       void shell.openExternal('ms-settings:defaultapps');

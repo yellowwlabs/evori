@@ -59,15 +59,15 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import surfLogoUrl from '../assets/surf-logo.png';
+import evoriLogoUrl from '../assets/evori-logo.png';
 
-export const SurfLogomark: React.FC<{ width?: number; className?: string }> = ({
+export const EvoriLogomark: React.FC<{ width?: number; className?: string }> = ({
   width = 48,
   className,
 }) => (
   <img
-    src={surfLogoUrl}
-    alt="Surf"
+    src={evoriLogoUrl}
+    alt="Evori"
     width={width}
     height={width}
     className={className}
@@ -81,10 +81,10 @@ export const SurfLogomark: React.FC<{ width?: number; className?: string }> = ({
   />
 );
 
-export const SurfPlateIcon: React.FC<{ size?: number }> = ({ size = 72 }) => (
+export const EvoriPlateIcon: React.FC<{ size?: number }> = ({ size = 72 }) => (
   <img
-    src={surfLogoUrl}
-    alt="Surf"
+    src={evoriLogoUrl}
+    alt="Evori"
     width={size}
     height={size}
     draggable={false}

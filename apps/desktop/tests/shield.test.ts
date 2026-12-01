@@ -54,6 +54,6 @@ describe('Design tokens & Settings index', () => {
     const rootDir = path.resolve(__dirname, '..');
     expect(fs.existsSync(path.join(rootDir, 'build', 'icon.ico'))).toBe(true);
     expect(fs.existsSync(path.join(rootDir, 'build', 'icon.png'))).toBe(true);
-    expect(fs.existsSync(path.join(rootDir, 'src', 'renderer', 'assets', 'surf-logo.png'))).toBe(true);
+    expect(fs.existsSync(path.join(rootDir, 'src', 'renderer', 'assets', 'evori-logo.png'))).toBe(true);
   });
 });

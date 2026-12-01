@@ -14,7 +14,7 @@ export const DownloadsPage: React.FC<{ shared: AppSharedSnapshot }> = ({ shared 
       <div style={{ maxWidth: 680, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h1 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>Downloads</h1>
-          <button className="surf-pill-btn" onClick={() => window.surf.clearDownloads()}>
+          <button className="evori-pill-btn" onClick={() => window.evori.clearDownloads()}>
             Clear List
           </button>
         </div>
@@ -67,25 +67,25 @@ export const DownloadsPage: React.FC<{ shared: AppSharedSnapshot }> = ({ shared 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
                     {(d.state === 'progressing' || d.state === 'paused') && (
                       <>
-                        <button className="surf-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.surf.pauseResumeDownload(d.id)}>
+                        <button className="evori-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.evori.pauseResumeDownload(d.id)}>
                           {d.state === 'paused' ? 'Resume' : 'Pause'}
                         </button>
-                        <button className="surf-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.surf.cancelDownload(d.id)}>
+                        <button className="evori-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.evori.cancelDownload(d.id)}>
                           Cancel
                         </button>
                       </>
                     )}
                     {d.state === 'completed' && (
                       <>
-                        <button className="surf-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.surf.openDownload(d.id)}>
+                        <button className="evori-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.evori.openDownload(d.id)}>
                           Open
                         </button>
-                        <button className="surf-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.surf.revealDownload(d.id)}>
+                        <button className="evori-pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => window.evori.revealDownload(d.id)}>
                           Show in Explorer
                         </button>
                       </>
                     )}
-                    <button className="surf-door" onClick={() => window.surf.removeDownload(d.id)}>
+                    <button className="evori-door" onClick={() => window.evori.removeDownload(d.id)}>
                       <UIIcons.Close size={12} />
                     </button>
                   </div>

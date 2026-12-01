@@ -35,7 +35,7 @@ export const PeekOverlay: React.FC<{
   return (
     <div
       onClick={(e) => {
-        if (e.target === e.currentTarget) window.surf.closePeek();
+        if (e.target === e.currentTarget) window.evori.closePeek();
       }}
       style={{
         position: 'absolute',
@@ -85,17 +85,17 @@ export const PeekOverlay: React.FC<{
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <button
-              className="surf-pill-btn"
+              className="evori-pill-btn"
               style={{ height: 24, fontSize: 11.5 }}
-              onClick={() => window.surf.keepPeekAsTab()}
+              onClick={() => window.evori.keepPeekAsTab()}
             >
               Open in Tab
             </button>
             <button
-              className="surf-door"
+              className="evori-door"
               style={{ width: 24, height: 24 }}
               title="Close Peek (Esc)"
-              onClick={() => window.surf.closePeek()}
+              onClick={() => window.evori.closePeek()}
             >
               <UIIcons.Close size={13} />
             </button>

@@ -31,16 +31,16 @@ describe('Address & URL detection', () => {
     expect(resolveUrlFromInput('1.2.3')).toBeNull();
   });
 
-  it('handles Windows file paths and internal surf:// URLs', () => {
+  it('handles Windows file paths and internal evori:// URLs', () => {
     expect(resolveUrlFromInput('C:\\Users\\test\\index.html')).toBe(
       'file:///C:/Users/test/index.html'
     );
-    expect(resolveUrlFromInput('data:text/html,<h1>Surf Test</h1>')).toBe(
-      'data:text/html,<h1>Surf Test</h1>'
+    expect(resolveUrlFromInput('data:text/html,<h1>Evori Test</h1>')).toBe(
+      'data:text/html,<h1>Evori Test</h1>'
     );
-    expect(resolveUrlFromInput('surf://settings/privacy')).toBe('surf://settings/privacy');
-    expect(resolveUrlFromInput('search://history')).toBe('surf://history');
-    expect(parseInternalUrl('surf://settings/tabs')).toEqual({
+    expect(resolveUrlFromInput('evori://settings/privacy')).toBe('evori://settings/privacy');
+    expect(resolveUrlFromInput('search://history')).toBe('evori://history');
+    expect(parseInternalUrl('evori://settings/tabs')).toEqual({
       kind: 'settings',
       detail: 'tabs',
     });
@@ -83,8 +83,8 @@ describe('Search engines, suggestions privacy, and commands', () => {
     expect(normalizeCustomTemplate('kagi.com/search?q={searchTerms}')).toBe(
       'https://kagi.com/search?q=%s'
     );
-    expect(buildSearchUrl('surf browser', getEngineTemplate('duckduckgo'))).toBe(
-      'https://duckduckgo.com/?q=surf%20browser'
+    expect(buildSearchUrl('evori browser', getEngineTemplate('duckduckgo'))).toBe(
+      'https://duckduckgo.com/?q=evori%20browser'
     );
   });
 

@@ -112,7 +112,7 @@ body,
   background: var(--muted);
 }
 
-.surf-press:active {
+.evori-press:active {
   transform: scale(0.97);
 }
 
@@ -172,7 +172,7 @@ body,
 }
 
 /* Subtle interactive icon button (Helm doors, footer doors) */
-.surf-door {
+.evori-door {
   width: 26px;
   height: 26px;
   display: inline-flex;
@@ -188,22 +188,22 @@ body,
   -webkit-app-region: no-drag;
 }
 
-.surf-door:hover:not(:disabled) {
+.evori-door:hover:not(:disabled) {
   background: var(--gf-hover);
   color: var(--ink);
 }
 
-.surf-door.active {
+.evori-door.active {
   background: var(--gf-wash);
   color: var(--ink);
 }
 
-.surf-door:disabled {
+.evori-door:disabled {
   opacity: 0.32;
   cursor: default;
 }
 
-.surf-pill-btn {
+.evori-pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -219,22 +219,22 @@ body,
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 
-.surf-pill-btn:hover {
+.evori-pill-btn:hover {
   background: var(--hover);
 }
 
-.surf-pill-btn.primary {
+.evori-pill-btn.primary {
   background: var(--ink);
   color: var(--ground);
   border-color: var(--ink);
 }
 
-.surf-pill-btn.primary:hover {
+.evori-pill-btn.primary:hover {
   opacity: 0.9;
 }
 
 /* Toggle switch matching Search's minimal capsule toggle */
-.surf-switch {
+.evori-switch {
   position: relative;
   width: 34px;
   height: 20px;
@@ -247,11 +247,11 @@ body,
   flex-shrink: 0;
 }
 
-.surf-switch.on {
+.evori-switch.on {
   background: var(--ink);
 }
 
-.surf-switch-knob {
+.evori-switch-knob {
   display: block;
   width: 16px;
   height: 16px;
@@ -260,6 +260,6 @@ body,
   transition: transform 150ms ease;
 }
 
-.surf-switch.on .surf-switch-knob {
+.evori-switch.on .evori-switch-knob {
   transform: translateX(14px);
 }

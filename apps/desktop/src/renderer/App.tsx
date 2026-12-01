@@ -57,13 +57,13 @@ export const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    void window.surf.getInitialState().then((res) => {
+    void window.evori.getInitialState().then((res) => {
       if (res?.window) setWinState(res.window);
       if (res?.shared) setShared(res.shared);
     });
-    const unsubWin = window.surf.onWindowState((s) => setWinState(s));
-    const unsubShared = window.surf.onSharedState((s) => setShared(s));
-    const unsubUi = window.surf.onUiAction((act) => {
+    const unsubWin = window.evori.onWindowState((s) => setWinState(s));
+    const unsubShared = window.evori.onSharedState((s) => setShared(s));
+    const unsubUi = window.evori.onUiAction((act) => {
       switch (act.type) {
         case 'focus-omnibox':
           setWinState((cur) => {
@@ -80,7 +80,7 @@ export const App: React.FC = () => {
         case 'open-find':
           setWinState((cur) => {
             if (!cur) return cur;
-            window.surf.findInPage(cur.findState.needle || '', { forward: true });
+            window.evori.findInPage(cur.findState.needle || '', { forward: true });
             return cur;
           });
           break;
@@ -163,7 +163,7 @@ export const App: React.FC = () => {
   const syncBounds = useCallback(() => {
     if (!stageRef.current) return;
     const r = stageRef.current.getBoundingClientRect();
-    window.surf.setStageBounds({
+    window.evori.setStageBounds({
       x: Math.round(r.left),
       y: Math.round(r.top),
       width: Math.round(r.width),
@@ -203,8 +203,8 @@ export const App: React.FC = () => {
   const openTabContextMenu = (tab: TabRecord, x: number, y: number) => {
     const profileSpaces = shared.spaces.filter((s) => s.profileId === winState.profileId);
     const items: ContextMenuItem[] = [
-      { label: tab.pinned ? 'Unpin Tab' : 'Pin Tab', onClick: () => window.surf.togglePinTab(tab.id) },
-      { label: 'Duplicate Tab', shortcut: 'Ctrl+D', onClick: () => window.surf.duplicateTab(tab.id) },
+      { label: tab.pinned ? 'Unpin Tab' : 'Pin Tab', onClick: () => window.evori.togglePinTab(tab.id) },
+      { label: 'Duplicate Tab', shortcut: 'Ctrl+D', onClick: () => window.evori.duplicateTab(tab.id) },
       {
         label: 'Rename Tab…',
         onClick: () => {
@@ -212,8 +212,8 @@ export const App: React.FC = () => {
           setRenameDraft(tab.customTitle || tab.title || '');
         },
       },
-      { label: 'Reload', shortcut: 'Ctrl+R', onClick: () => window.surf.reloadTab(tab.id) },
-      { label: tab.muted ? 'Unmute Tab' : 'Mute Tab', onClick: () => window.surf.toggleMuteTab(tab.id) },
+      { label: 'Reload', shortcut: 'Ctrl+R', onClick: () => window.evori.reloadTab(tab.id) },
+      { label: tab.muted ? 'Unmute Tab' : 'Mute Tab', onClick: () => window.evori.toggleMuteTab(tab.id) },
       { separator: true },
       {
         label: 'Split Current Page',
@@ -221,42 +221,42 @@ export const App: React.FC = () => {
         disabled: !prefs.splitView,
         onClick: () => {
           if (winState.activeTabId && winState.activeTabId !== tab.id) {
-            window.surf.splitTab(winState.activeTabId, tab.id);
+            window.evori.splitTab(winState.activeTabId, tab.id);
           } else {
-            window.surf.splitTab(tab.id);
+            window.evori.splitTab(tab.id);
           }
         },
       },
       {
         label: 'Add to New Group',
         disabled: tab.pinned || !prefs.usesTabGroups,
-        onClick: () => window.surf.createTabGroup('Group', tab.id),
+        onClick: () => window.evori.createTabGroup('Group', tab.id),
       },
       {
         label: 'Open in Small Window',
         disabled: !tab.url || tab.isBlank,
-        onClick: () => tab.url && window.surf.openExternalLittle(tab.url),
+        onClick: () => tab.url && window.evori.openExternalLittle(tab.url),
       },
       {
         label: 'Copy Clean Link',
         disabled: !tab.url,
-        onClick: () => tab.url && window.surf.copyText(tab.url, true),
+        onClick: () => tab.url && window.evori.copyText(tab.url, true),
       },
       { separator: true },
       ...profileSpaces
         .filter((s) => s.id !== tab.spaceId)
         .map((s) => ({
           label: `Move to ${s.name}`,
-          onClick: () => window.surf.moveTabToSpace(tab.id, s.id),
+          onClick: () => window.evori.moveTabToSpace(tab.id, s.id),
         })),
       ...(profileSpaces.length > 1 ? [{ separator: true }] : []),
       {
         label: tab.keepAwake ? 'Allow Tab to Sleep' : 'Keep This Site Awake',
-        onClick: () => window.surf.setKeepAwake(tab.id, !tab.keepAwake),
+        onClick: () => window.evori.setKeepAwake(tab.id, !tab.keepAwake),
       },
-      { label: 'Close Tab', shortcut: 'Ctrl+W', onClick: () => window.surf.closeTab(tab.id) },
-      { label: 'Close Other Tabs', onClick: () => window.surf.closeOtherTabs(tab.id) },
-      { label: 'Close Tabs Below', onClick: () => window.surf.closeTabsBelow(tab.id) },
+      { label: 'Close Tab', shortcut: 'Ctrl+W', onClick: () => window.evori.closeTab(tab.id) },
+      { label: 'Close Other Tabs', onClick: () => window.evori.closeOtherTabs(tab.id) },
+      { label: 'Close Tabs Below', onClick: () => window.evori.closeTabsBelow(tab.id) },
     ];
     setCtxMenu({ x, y, items });
   };
@@ -268,17 +268,17 @@ export const App: React.FC = () => {
       items: [
         {
           label: 'New Tab in Group',
-          onClick: () => void window.surf.newTab({ foreground: true, groupId: group.id }),
+          onClick: () => void window.evori.newTab({ foreground: true, groupId: group.id }),
         },
         {
           label: group.collapsed ? 'Expand Group' : 'Collapse Group',
-          onClick: () => window.surf.updateTabGroup({ id: group.id, collapsed: !group.collapsed }),
+          onClick: () => window.evori.updateTabGroup({ id: group.id, collapsed: !group.collapsed }),
         },
         { separator: true },
         {
           label: 'Delete Group (Keep Tabs)',
           danger: true,
-          onClick: () => window.surf.deleteTabGroup(group.id),
+          onClick: () => window.evori.deleteTabGroup(group.id),
         },
       ],
     });
@@ -291,12 +291,12 @@ export const App: React.FC = () => {
       items: [
         ...shared.profiles.map((p) => ({
           label: p.id === winState.profileId ? `${p.name} ✓` : p.name,
-          onClick: () => window.surf.openProfileWindow(p.id),
+          onClick: () => window.evori.openProfileWindow(p.id),
         })),
         { separator: true },
         {
           label: 'Manage Profiles…',
-          onClick: () => window.surf.executeCommand('app.settings'),
+          onClick: () => window.evori.executeCommand('app.settings'),
         },
       ],
     });
@@ -494,7 +494,7 @@ export const App: React.FC = () => {
                     return (
                       <div
                         key={tid}
-                        onClick={() => window.surf.focusSplitPane(tid)}
+                        onClick={() => window.evori.focusSplitPane(tid)}
                         style={{
                           flex: ratio,
                           minWidth: 0,
@@ -517,35 +517,35 @@ export const App: React.FC = () => {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0 }}>
                           {idx === 0 && (
                             <button
-                              className="surf-door"
+                              className="evori-door"
                               style={{ width: 20, height: 20, fontSize: 11 }}
                               title="Swap Panes"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                window.surf.swapSplit(activeSplit.id);
+                                window.evori.swapSplit(activeSplit.id);
                               }}
                             >
                               ⇄
                             </button>
                           )}
                           <button
-                            className="surf-door"
+                            className="evori-door"
                             style={{ width: 20, height: 20, fontSize: 11 }}
                             title="Separate Tab"
                             onClick={(e) => {
                               e.stopPropagation();
-                              window.surf.separateSplit(tid);
+                              window.evori.separateSplit(tid);
                             }}
                           >
                             ⤢
                           </button>
                           <button
-                            className="surf-door"
+                            className="evori-door"
                             style={{ width: 20, height: 20, fontSize: 11 }}
                             title="Close Pane"
                             onClick={(e) => {
                               e.stopPropagation();
-                              window.surf.closeTab(tid);
+                              window.evori.closeTab(tid);
                             }}
                           >
                             ✕
@@ -568,7 +568,7 @@ export const App: React.FC = () => {
                     const rect = stageEl.getBoundingClientRect();
                     const onMove = (ev: MouseEvent) => {
                       const ratio = Math.max(0.2, Math.min(0.8, (ev.clientX - rect.left) / rect.width));
-                      window.surf.setSplitRatios(activeSplit.id, [ratio, 1 - ratio]);
+                      window.evori.setSplitRatios(activeSplit.id, [ratio, 1 - ratio]);
                     };
                     const onUp = () => {
                       window.removeEventListener('mousemove', onMove);
@@ -616,7 +616,7 @@ export const App: React.FC = () => {
                 />
               )}
 
-              {/* Internal Pages (surf://settings, history, bookmarks, downloads, passwords, etc.) */}
+              {/* Internal Pages (evori://settings, history, bookmarks, downloads, passwords, etc.) */}
               {activeTab?.internalPage && <InternalPages winState={winState} shared={shared} />}
 
               {/* Blank New Tab Omnibox */}
@@ -705,10 +705,10 @@ export const App: React.FC = () => {
                   {autofillOffer.matches.map((m) => (
                     <button
                       key={m.id}
-                      className="surf-pill-btn"
+                      className="evori-pill-btn"
                       style={{ justifyContent: 'flex-start' }}
                       onClick={() => {
-                        window.surf.fillCredentialInTab(autofillOffer.tabId, m.id);
+                        window.evori.fillCredentialInTab(autofillOffer.tabId, m.id);
                         setAutofillOffer(null);
                       }}
                     >
@@ -750,7 +750,7 @@ export const App: React.FC = () => {
         shared={shared}
         onSelectId={setSwitcherSelectedId}
         onCommit={(id) => {
-          window.surf.selectTab(id);
+          window.evori.selectTab(id);
           setSwitcherOpen(false);
         }}
         onClose={() => setSwitcherOpen(false)}
@@ -805,7 +805,7 @@ export const App: React.FC = () => {
               onChange={(e) => setRenameDraft(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
-                  window.surf.renameTab(renamingTab.id, renameDraft);
+                  window.evori.renameTab(renamingTab.id, renameDraft);
                   setRenamingTab(null);
                 } else if (e.key === 'Escape') {
                   setRenamingTab(null);
@@ -821,13 +821,13 @@ export const App: React.FC = () => {
               }}
             />
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
-              <button className="surf-pill-btn" onClick={() => setRenamingTab(null)}>
+              <button className="evori-pill-btn" onClick={() => setRenamingTab(null)}>
                 Cancel
               </button>
               <button
-                className="surf-pill-btn primary"
+                className="evori-pill-btn primary"
                 onClick={() => {
-                  window.surf.renameTab(renamingTab.id, renameDraft);
+                  window.evori.renameTab(renamingTab.id, renameDraft);
                   setRenamingTab(null);
                 }}
               >
@@ -868,7 +868,7 @@ export const App: React.FC = () => {
       {!prefs.welcomed && (
         <WelcomePanel
           shared={shared}
-          onFinish={() => window.surf.updatePrefs({ welcomed: true })}
+          onFinish={() => window.evori.updatePrefs({ welcomed: true })}
         />
       )}
     </div>

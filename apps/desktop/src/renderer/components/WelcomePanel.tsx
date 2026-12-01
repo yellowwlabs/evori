@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AppSharedSnapshot } from '../../shared/types';
-import { SurfPlateIcon } from './Icons';
+import { EvoriPlateIcon } from './Icons';
 
 interface DetectedBrowser {
   id: string;
@@ -24,7 +24,7 @@ export const WelcomePanel: React.FC<{
   const [importing, setImporting] = useState(false);
 
   useEffect(() => {
-    void window.surf.detectBrowsers().then((list) => {
+    void window.evori.detectBrowsers().then((list) => {
       setBrowsers(list || []);
       if (list && list.length > 0) setSelectedBrowser(list[0]);
     });
@@ -35,7 +35,7 @@ export const WelcomePanel: React.FC<{
     setImporting(true);
     try {
       const p = selectedBrowser.profiles[0];
-      const res = await window.surf.runImport({
+      const res = await window.evori.runImport({
         sourceId: selectedBrowser.id,
         profilePath: p.path,
         rootPath: selectedBrowser.rootPath,
@@ -72,8 +72,8 @@ export const WelcomePanel: React.FC<{
       <div style={{ maxWidth: 500, width: '100%', textAlign: 'center' }}>
         {step === 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-            <SurfPlateIcon size={72} />
-            <div style={{ fontSize: 32, fontWeight: 600, letterSpacing: '-0.02em' }}>Surf</div>
+            <EvoriPlateIcon size={72} />
+            <div style={{ fontSize: 32, fontWeight: 600, letterSpacing: '-0.02em' }}>Evori</div>
             <p style={{ fontSize: 14.5, color: 'var(--muted)', lineHeight: 1.6, maxWidth: 400, margin: 0 }}>
               A small, fast, quiet web browser for Windows. Nothing in the way — just your tabs and the page.
             </p>
@@ -107,7 +107,7 @@ export const WelcomePanel: React.FC<{
                   {browsers.map((b) => (
                     <button
                       key={b.id}
-                      className={`surf-pill-btn ${selectedBrowser?.id === b.id ? 'primary' : ''}`}
+                      className={`evori-pill-btn ${selectedBrowser?.id === b.id ? 'primary' : ''}`}
                       onClick={() => setSelectedBrowser(b)}
                     >
                       {b.name}
@@ -127,7 +127,7 @@ export const WelcomePanel: React.FC<{
                   <input type="checkbox" checked={wantsPasswords} onChange={(e) => setWantsPasswords(e.target.checked)} />
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 }}>
-                  <button className="surf-pill-btn primary" disabled={importing} onClick={() => void handleImport()}>
+                  <button className="evori-pill-btn primary" disabled={importing} onClick={() => void handleImport()}>
                     {importing ? 'Importing…' : `Import from ${selectedBrowser?.name}`}
                   </button>
                   {importStatus && <span style={{ fontSize: 12, color: 'var(--safe)' }}>{importStatus}</span>}
@@ -145,7 +145,7 @@ export const WelcomePanel: React.FC<{
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, width: '100%' }}>
               <button
-                onClick={() => window.surf.updatePrefs({ sidebar: true })}
+                onClick={() => window.evori.updatePrefs({ sidebar: true })}
                 style={{
                   padding: 18,
                   borderRadius: 12,
@@ -162,7 +162,7 @@ export const WelcomePanel: React.FC<{
                 </div>
               </button>
               <button
-                onClick={() => window.surf.updatePrefs({ sidebar: false })}
+                onClick={() => window.evori.updatePrefs({ sidebar: false })}
                 style={{
                   padding: 18,
                   borderRadius: 12,
@@ -184,15 +184,15 @@ export const WelcomePanel: React.FC<{
 
         {step === 3 && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
-            <div style={{ fontSize: 22, fontWeight: 600 }}>Make Surf your default browser</div>
+            <div style={{ fontSize: 22, fontWeight: 600 }}>Make Evori your default browser</div>
             <p style={{ fontSize: 13.5, color: 'var(--muted)', margin: 0, maxWidth: 400 }}>
-              Links clicked in emails, Slack, or other Windows apps will open cleanly in Surf.
+              Links clicked in emails, Slack, or other Windows apps will open cleanly in Evori.
             </p>
             <button
-              className="surf-pill-btn primary"
-              onClick={() => void window.surf.setAsDefaultBrowser()}
+              className="evori-pill-btn primary"
+              onClick={() => void window.evori.setAsDefaultBrowser()}
             >
-              {shared.isDefaultBrowser ? 'Surf is your default browser ✓' : 'Set as Default Browser'}
+              {shared.isDefaultBrowser ? 'Evori is your default browser ✓' : 'Set as Default Browser'}
             </button>
           </div>
         )}
@@ -208,7 +208,7 @@ export const WelcomePanel: React.FC<{
           justifyContent: 'space-between',
         }}
       >
-        <button className="surf-pill-btn" onClick={onFinish}>
+        <button className="evori-pill-btn" onClick={onFinish}>
           Skip
         </button>
         <div style={{ display: 'flex', gap: 6 }}>
@@ -225,13 +225,13 @@ export const WelcomePanel: React.FC<{
           ))}
         </div>
         <button
-          className="surf-pill-btn primary"
+          className="evori-pill-btn primary"
           onClick={() => {
             if (step < 3) setStep(step + 1);
             else onFinish();
           }}
         >
-          {step < 3 ? 'Continue' : 'Start Surfing'}
+          {step < 3 ? 'Continue' : 'Start Browsing'}
         </button>
       </div>
     </div>
