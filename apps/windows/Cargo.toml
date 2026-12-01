@@ -1,0 +1,10 @@
+[package]
+name = "evori"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+tao = "0.38.0"
+wry = "0.58.2"
