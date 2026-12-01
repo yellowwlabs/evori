@@ -19,3 +19,11 @@ desktop.ini
 .vs/
 scratch/
 .omc/
+
+# Native builds
+target/
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+mobile/ios/Evori.xcodeproj/
