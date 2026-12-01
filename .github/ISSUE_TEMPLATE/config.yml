@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/yellowwlabs/evori/security/advisories/new
+    about: Report security issues privately. Do not open a public issue.
+  - name: Questions and discussion
+    url: https://github.com/yellowwlabs/evori/discussions
+    about: Ask questions and share ideas before opening an issue.
